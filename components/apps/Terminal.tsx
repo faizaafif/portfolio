@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { AppId } from "@/lib/apps";
-import { cpStats, profile } from "@/lib/content";
+import { APPS, type AppId } from "@/lib/apps";
+import { cpStats, profile, projectFolders } from "@/lib/content";
 import { useDesktop } from "@/lib/windowStore";
 
 type Line = { kind: "cmd" | "out" | "err"; text: string };
@@ -32,6 +32,48 @@ const OPENERS: Record<string, { app: AppId; label: string }> = {
   recruiter: { app: "recruiter", label: "Recruiter mode" },
 };
 
+/** One command per project folder (e.g. `ugao`), opening its README. Not this terminal itself. */
+const PROJECT_COMMANDS: Record<string, { app: AppId; label: string }> = Object.fromEntries(
+  projectFolders
+    .filter((f) => f.opens !== "terminal")
+    .map((f) => [f.name, { app: f.opens, label: APPS[f.opens].title }]),
+);
+
+/** Commands that print a profile link and open it in a new tab. */
+const LINKS: Record<string, string> = {
+  leetcode: cpStats.profileUrl,
+  github: profile.github.url,
+  linkedin: profile.linkedin.url,
+};
+
+/** What `help` lists, in a grid. Project names (ugao, smart_desk, ...) and `open <name>` also work, unlisted. */
+const HELP = [
+  "projects",
+  "skills",
+  "about",
+  "resume",
+  "contact",
+  "play",
+  "recruiter",
+  "stats",
+  "leetcode",
+  "github",
+  "linkedin",
+  "whoami",
+  "ls",
+  "clear",
+];
+const HELP_COLUMNS = 4;
+
+function helpLines(): Line[] {
+  const rows: string[] = [];
+  for (let i = 0; i < HELP.length; i += HELP_COLUMNS) {
+    const row = HELP.slice(i, i + HELP_COLUMNS).map((name) => name.padEnd(11));
+    rows.push(`  ${row.join("").trimEnd()}`);
+  }
+  return ["commands:", ...rows].map((text) => ({ kind: "out", text }));
+}
+
 export default function Terminal() {
   const open = useDesktop((s) => s.open);
   const [lines, setLines] = useState<Line[]>(statsLines);
@@ -40,36 +82,44 @@ export default function Terminal() {
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
+  // Ready to type as soon as the Terminal opens (with a mouse; on touch screens a tap opens the
+  // keyboard, so it isn't forced up). The window effect does the same when it is restored.
+  useEffect(() => {
+    if (window.matchMedia("(pointer: fine)").matches) {
+      inputRef.current?.focus({ preventScroll: true });
+    }
+  }, []);
+
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "nearest" });
   }, [lines]);
 
   function run(raw: string) {
-    const cmd = raw.trim().toLowerCase();
+    // "open ugao" and "cd ugao" work the same as "ugao".
+    const cmd = raw
+      .trim()
+      .toLowerCase()
+      .replace(/^(open|cd)\s+/, "")
+      .replace(/\/$/, "");
     const echo: Line = { kind: "cmd", text: raw };
     if (cmd === "") return setLines((l) => [...l, echo]);
     if (cmd === "clear") return setLines([]);
 
     let out: Line[];
     if (cmd === "help") {
-      out = [
-        "commands:",
-        "  projects  skills  about  resume  contact  play  recruiter",
-        "  stats     show cp_stats.txt again",
-        "  leetcode  my LeetCode profile",
-        "  whoami    ls    clear",
-      ].map((text) => ({ kind: "out", text }));
+      out = helpLines();
     } else if (cmd === "stats" || cmd === "cat cp_stats.txt") {
       out = statsLines().slice(1, -2);
     } else if (cmd === "whoami") {
       out = [{ kind: "out", text: `${profile.name}: ${profile.role}` }];
     } else if (cmd === "ls") {
-      out = [{ kind: "out", text: "cp_stats.txt  solutions/" }];
-    } else if (cmd === "leetcode") {
-      out = [{ kind: "out", text: cpStats.profileUrl }];
-      window.open(cpStats.profileUrl, "_blank", "noopener,noreferrer");
-    } else if (OPENERS[cmd]) {
-      const o = OPENERS[cmd];
+      out = [{ kind: "out", text: "cp_stats.txt" }];
+    } else if (LINKS[cmd]) {
+      const url = LINKS[cmd];
+      out = [{ kind: "out", text: url }];
+      window.open(url, "_blank", "noopener,noreferrer");
+    } else if (OPENERS[cmd] || PROJECT_COMMANDS[cmd]) {
+      const o = (OPENERS[cmd] ?? PROJECT_COMMANDS[cmd])!;
       out = [{ kind: "out", text: `opening ${o.label}…` }];
       window.setTimeout(() => open(o.app), 120);
     } else {
@@ -122,6 +172,7 @@ export default function Terminal() {
           </span>
           <input
             ref={inputRef}
+            data-autofocus
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onFocus={() => setFocused(true)}
