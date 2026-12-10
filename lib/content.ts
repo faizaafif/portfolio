@@ -544,6 +544,52 @@ export const about = {
 };
 
 /* ------------------------------------------------------------------ */
+/* Education folder                                                   */
+/* ------------------------------------------------------------------ */
+
+export type EducationEntry = {
+  folder: string;
+  kicker: string;
+  school: string;
+  qualification: string;
+  facts: Fact[];
+};
+
+export const education = {
+  path: "~/faiza/education",
+  entries: [
+    {
+      folder: "college",
+      kicker: "COLLEGE · AUG 2023 – JUN 2027",
+      school: "MIT World Peace University, Pune",
+      qualification: "B.Tech., Computer Science and Engineering",
+      facts: [
+        { label: "cgpa", value: "8.16 / 10" },
+        {
+          label: "coursework",
+          value:
+            "Data Structures & Algorithms · OOP · DBMS · Operating Systems · Computer Networks",
+        },
+      ],
+    },
+    {
+      folder: "class_12",
+      kicker: "CLASS 12 · 2022",
+      school: "Delhi Public School, R.K. Puram, New Delhi",
+      qualification: "Class 12, CBSE",
+      facts: [{ label: "score", value: "92.6%" }],
+    },
+    {
+      folder: "class_10",
+      kicker: "CLASS 10 · 2020",
+      school: "St. Michael's School, Siliguri",
+      qualification: "Class 10, ICSE",
+      facts: [{ label: "score", value: "97%" }],
+    },
+  ] satisfies EducationEntry[],
+};
+
+/* ------------------------------------------------------------------ */
 /* Resume.pdf                                                         */
 /* ------------------------------------------------------------------ */
 

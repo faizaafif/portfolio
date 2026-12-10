@@ -24,6 +24,7 @@ function statsLines(): Line[] {
 
 const OPENERS: Record<string, { app: AppId; label: string }> = {
   projects: { app: "projects", label: "Projects" },
+  education: { app: "education", label: "Education" },
   skills: { app: "skills", label: "Skills.app" },
   about: { app: "about", label: "About.txt" },
   resume: { app: "resume", label: "Resume.pdf" },
@@ -49,6 +50,7 @@ const LINKS: Record<string, string> = {
 /** What `help` lists, in a grid. Project names (ugao, smart_desk, ...) and `open <name>` also work, unlisted. */
 const HELP = [
   "projects",
+  "education",
   "skills",
   "about",
   "resume",

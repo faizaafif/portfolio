@@ -3,6 +3,7 @@
 export type AppId =
   | "welcome"
   | "projects"
+  | "education"
   | "skills"
   | "about"
   | "resume"
@@ -40,6 +41,7 @@ export type AppMeta = {
 export const APPS: Record<AppId, AppMeta> = {
   welcome: { id: "welcome", title: "Welcome.exe", width: 860, icon: "monitor" },
   projects: { id: "projects", title: "Projects", width: 680, icon: "folder" },
+  education: { id: "education", title: "Education", width: 620, icon: "folder" },
   skills: { id: "skills", title: "Skills.app", width: 620, icon: "skills" },
   about: { id: "about", title: "About.txt", width: 580, icon: "person" },
   resume: { id: "resume", title: "Resume.pdf", width: 540, icon: "document" },
@@ -90,6 +92,7 @@ export const APPS: Record<AppId, AppMeta> = {
 export const DESKTOP_ICONS: { label: string; icon: IconKind; opens: AppId }[] = [
   { label: "Home", icon: "monitor", opens: "welcome" },
   { label: "Projects", icon: "folder", opens: "projects" },
+  { label: "Education", icon: "folder", opens: "education" },
   { label: "Skills", icon: "skills", opens: "skills" },
   { label: "About", icon: "person", opens: "about" },
   { label: "Resume", icon: "document", opens: "resume" },
@@ -101,6 +104,7 @@ export const DESKTOP_ICONS: { label: string; icon: IconKind; opens: AppId }[] = 
 export const START_ITEMS: { label: string; opens: AppId }[] = [
   { label: "Welcome", opens: "welcome" },
   { label: "Projects", opens: "projects" },
+  { label: "Education", opens: "education" },
   { label: "Skills", opens: "skills" },
   { label: "About", opens: "about" },
   { label: "Resume", opens: "resume" },
@@ -113,6 +117,7 @@ export const START_ITEMS: { label: string; opens: AppId }[] = [
 export const DEEP_LINKS: Record<string, AppId> = {
   welcome: "welcome",
   projects: "projects",
+  education: "education",
   skills: "skills",
   about: "about",
   resume: "resume",

@@ -1,4 +1,13 @@
-import { about, contact, cpStats, profile, projects, recruiter, skillGroups } from "@/lib/content";
+import {
+  about,
+  contact,
+  cpStats,
+  education,
+  profile,
+  projects,
+  recruiter,
+  skillGroups,
+} from "@/lib/content";
 
 const strip = (s: string) => s.replace(/\*\*/g, "");
 
@@ -38,6 +47,16 @@ export function SeoContent() {
           <p>Stack: {p.tags.join(", ")}</p>
         </section>
       ))}
+
+      <h2>Education</h2>
+      <ul>
+        {education.entries.map((e) => (
+          <li key={e.folder}>
+            {e.school}: {e.qualification} ({e.kicker.split(" · ")[1]}).{" "}
+            {e.facts.map((f) => `${f.label}: ${f.value}`).join("; ")}
+          </li>
+        ))}
+      </ul>
 
       <h2>Competitive programming</h2>
       <ul>
