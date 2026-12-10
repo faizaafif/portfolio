@@ -70,9 +70,13 @@ export function Window({ win, focused, children }: Props) {
     start: { x: number; y: number; width: number; height: number };
   } | null>(null);
 
-  // Move focus into the window when it opens or is restored.
+  // Move focus into the window when it opens or is restored. An app can mark the control that
+  // should take it (the Terminal's command line) with data-autofocus; with a mouse, that gets it.
   useEffect(() => {
-    if (!minimized) ref.current?.focus({ preventScroll: true });
+    if (minimized) return;
+    const target = ref.current?.querySelector<HTMLElement>("[data-autofocus]");
+    const useTarget = target && window.matchMedia("(pointer: fine)").matches;
+    (useTarget ? target : ref.current)?.focus({ preventScroll: true });
   }, [minimized]);
 
   function onTitlePointerDown(e: ReactPointerEvent<HTMLDivElement>) {
