@@ -74,7 +74,7 @@ export type CaseStudy = {
 };
 
 export type Project = {
-  id: "ugao" | "smart_desk";
+  id: "ugao" | "smart_desk" | "career_consultant";
   folder: string;
   kicker: string;
   title: string;
@@ -300,12 +300,124 @@ export const projects: Project[] = [
         "Internal BMC Software project, so there's no public repo or demo. Happy to walk through it in an interview.",
     },
   },
+  {
+    id: "career_consultant",
+    folder: "ai_career_consultant",
+    kicker: "FULL STACK · GEN AI",
+    title: "AI Career Consultant",
+    pitch:
+      "A step-by-step consultation about a student's background, skills, interests, personality and constraints, turned into ranked career matches with a confidence score, the reasoning, a learning roadmap, and the paths it ruled out and why. Then the student can ask the consultant follow-up questions.",
+    facts: [
+      {
+        label: "built",
+        value: "Angular 17 frontend · Express API · FastAPI AI service",
+      },
+      { label: "ai", value: "Gemini 2.5 Flash with schema-constrained JSON output" },
+      {
+        label: "output",
+        value:
+          "Top matches with confidence and roadmap · alternatives · rejected paths with reasons",
+      },
+    ],
+    tags: [
+      "Angular",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "Pydantic",
+      "Gemini",
+      "MongoDB",
+    ],
+    github: "https://github.com/faizaafif/ai-career-consultant",
+    caseStudy: {
+      meta: [
+        {
+          label: "role",
+          value: "Full stack: Angular frontend, Express API, FastAPI + Gemini service",
+        },
+        { label: "team", value: "Solo" },
+        { label: "timeline", value: "Feb – Dec 2026" },
+        {
+          label: "stack",
+          value:
+            "Angular 17 · TypeScript · Node.js/Express · Python/FastAPI · Pydantic · Gemini · MongoDB",
+        },
+      ],
+      problem: [
+        "Most career quizzes map a few answers to a fixed list of jobs. A student needs advice that weighs **everything at once**: what they studied, what they're good at, what they enjoy, how they like to work, and real constraints like location, further study and financial pressure.",
+        "They also need to know **why**: why a path fits, what to learn next, and which options were ruled out and for what reason.",
+      ],
+      approach: {
+        intro: ["Three services, each with one job:"],
+        pipelines: [
+          {
+            title: "Consultation",
+            steps: [
+              {
+                label: "frontend",
+                title: "Guided questionnaire",
+                detail:
+                  "Angular · background → skills → interests → personality → constraints → review",
+              },
+              { label: "api", title: "Express API", detail: "Timeouts and error mapping" },
+              { label: "ai service", title: "FastAPI", detail: "Pydantic-validated profile" },
+              {
+                label: "model",
+                title: "Gemini 2.5 Flash",
+                detail: "JSON constrained to the response schema",
+                highlight: true,
+              },
+              {
+                label: "result",
+                title: "Career roadmap",
+                detail: "Ranked matches, alternatives, rejections",
+              },
+            ],
+          },
+          {
+            title: "Follow-up chat",
+            steps: [
+              { label: "ask", title: "Student's question", detail: "On the result page" },
+              {
+                label: "context",
+                title: "Profile + analysis + history",
+                detail: "Sent with every turn",
+                highlight: true,
+              },
+              { label: "reply", title: "Gemini", detail: "Plain-text, practical answer" },
+            ],
+          },
+        ],
+        bullets: [
+          '**Result page:** top matches ranked with a confidence score, the reasoning and a step-by-step learning roadmap, then alternative options and a "why some paths were not recommended" section.',
+          "**No lost answers:** the answers and the result are mirrored to sessionStorage, so a refresh keeps them and closing the tab clears them.",
+          "**History:** every analysis and chat is saved to MongoDB as a background task after the response has been sent.",
+        ],
+      },
+      decisions: [
+        "**Schema-constrained output instead of parsing free text.** The same Pydantic model that validates the API response is given to Gemini as its response schema, so it can only return the expected JSON shape. The Angular interfaces mirror that model.",
+        "**One retry on broken output.** If Gemini stops at the token limit or returns JSON that fails validation, the service tries once more before returning a clear error.",
+        "**Rejected paths are part of the answer.** The prompt asks the model to rule out unrealistic options and say why, so the student sees what was considered, not just the winners.",
+        "**A grounded follow-up chat.** Each turn sends the profile, the earlier analysis and the conversation so far, and the prompt tells the model to say when it doesn't know instead of making things up.",
+        "**Errors the user can act on.** Gemini errors become client-safe messages with the right status (busy → try again shortly), and the Express layer turns timeouts into 504 and an unreachable AI service into 503.",
+        "**Saving never slows the answer.** MongoDB timeouts are cut from pymongo's ~30 s default to 2 s, and records are written after the response, so a slow or down database never delays a recommendation.",
+      ],
+      decisionsTodo:
+        "[Faiza: why a separate Python AI service behind the Express API, and anything you traded away.]",
+      results: [],
+      resultsNote: "[Faiza: outcomes worth sharing: a demo, people who used it, feedback.]",
+      learnings: ["[Faiza: learnings and next steps.]"],
+      links: [{ label: "GitHub repo", href: "https://github.com/faizaafif/ai-career-consultant" }],
+    },
+  },
 ];
 
 /** Entries in the Projects file explorer. competitive_programming opens the Terminal. */
 export const projectFolders = [
   { name: "ugao", opens: "readme-ugao" },
   { name: "smart_desk", opens: "readme-smart_desk" },
+  { name: "ai_career_consultant", opens: "readme-career_consultant" },
   { name: "competitive_programming", opens: "terminal" },
 ] as const;
 
