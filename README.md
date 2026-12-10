@@ -1,48 +1,67 @@
 # faiza: portfolio
 
-Static site built from a private spec (`PORTFOLIO_SPEC.md`, kept locally and not in the repo). Plain HTML, CSS and vanilla JS, with no build step.
+A portfolio built as a small desktop OS. The page has a wallpaper, desktop icons, draggable windows, a taskbar and a start menu. **Recruiter mode** gives the short version in one window.
+
+Built with Next.js 15 (App Router, static export), React 19, TypeScript, Tailwind CSS 3, Zustand and Framer Motion.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder:
-
 ```sh
-npx serve .
-# or
-python -m http.server 8000
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-## Structure
+Other scripts:
+
+| Script | What it does |
+|---|---|
+| `npm run build` | Static export to `out/` |
+| `npm start` | Serve `out/` (run `build` first) |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run format` / `format:check` | Prettier |
+
+Deep links:
+- `/?mode=recruiter` opens Recruiter mode.
+- `/?app=<name>` opens one app, for example `?app=ugao`, `?app=skills` or `?app=resume`. The full list is `DEEP_LINKS` in `lib/apps.ts`.
+
+## Deploy (Vercel)
+
+1. Import the repo on vercel.com. The Next.js preset works as is, and the build writes to `out/`.
+2. Optionally set `NEXT_PUBLIC_SITE_URL` (for example `https://your-domain.com`) so the Open Graph URLs use your custom domain. Without it, the build uses Vercel's production URL.
+
+## Where things live
 
 | Path | What |
 |---|---|
-| `index.html` | Single page: nav, hero, skills globe, work, experience, writing, contact, recruiter mode (`#recruiter`) |
-| `css/styles.css` | Design tokens (spec §2) and all page sections |
-| `css/case.css` | Case-study template (spec §5) |
-| `js/main.js` | Mobile menu and recruiter-mode toggle (state kept in the URL hash) |
-| `js/globe.js` | Skills globe: Fibonacci sphere, drag and momentum, idle float, keyboard, reduced motion |
-| `work/*.html` | One case study per project |
-| `assets/` | Favicon and `resume.pdf`; add `og-image.png` here |
+| `lib/content.ts` | **All copy**: profile, projects, case studies, skills, about, resume, contact, quiz, recruiter cards |
+| `lib/apps.ts` | App registry (titles, window sizes, icons), desktop icons, start-menu items, deep links |
+| `lib/windowStore.ts` | Window manager (Zustand): open, focus, minimise, maximise, move, cascade placement |
+| `components/desktop/` | Wallpaper, icons, taskbar, start menu, clock, toasts |
+| `components/window/` | Window chrome (drag, buttons, focus handling) and lazy app loading |
+| `components/apps/` | One component per app (Welcome, Projects, README/case study, Terminal, Skills globe, About, Resume, Contact, Play, Recruiter) |
+| `components/SeoContent.tsx` | Hidden, server-rendered text version of the site for crawlers and screen readers |
+| `public/` | `resume.pdf`, `og.png` (1200×630 social preview) |
 
-## Still to fill (spec §7)
+Text conventions in `content.ts`:
+- `**bold**` renders bold.
+- `[anything]` renders as a visible violet placeholder, so you can spot missing facts on the page.
 
-Placeholders appear on the page as violet mono text in `[brackets]`, and TODO notes appear in dashed violet boxes on the case-study pages. To find them all:
+## Still to fill
 
-```sh
-grep -rn "\[" --include=*.html .
-```
+These placeholders are in `lib/content.ts`. Search for `[` to find them:
 
-- `[domain]` in the meta tags, plus `assets/og-image.png` (1200×630)
-- Ugao: test accuracy, ms per image, dataset size, team, timeline, demo GIF, live demo URL
-- Smart Desk: team, confirm the diagram and that every name is public
-- Case-study write-ups: problem, decisions, results, learnings
-- LeetCode numbers (120 solved: 85 / 31 / 4) are hard-coded from the public profile as of Dec 2026; update them in `index.html` when they change
+- **Ugao**:
+  - `[ms]`: inference time per image.
+  - `[timeline]`.
+  - `[live demo URL]`.
+  - The demo GIF: add `public/ugao-demo.gif`, then set `demo.ready: true`.
+- **Smart Desk**: `[team]`, the reasons behind key decisions, results, learnings.
+- `profile.domain`: the domain, once you have one.
+
+The LeetCode numbers (120 solved: 85 / 31 / 4) are typed in by hand. Update them in `cpStats` and the recruiter card when they change. Ugao and BMC facts come from `public/resume.pdf`; if the resume changes, update `content.ts` to match.
 
 ## Adding a project
 
-1. Add an `<article class="card">` inside `.work-grid` in `index.html` and update the `01 — 03` counter.
-2. Copy `work/ugao.html` to `work/<project>.html` and fix the "Next case study" links so they form a loop.
-
-## Hidden sections
-
-- **Writing** (`#writing` in `index.html`) has the `hidden` attribute. To show it, remove that attribute and add the nav link back.
+1. Add an entry to `projects` in `lib/content.ts`, with an optional `caseStudy`.
+2. Add `readme-<id>` and `case-<id>` to `AppId` and `APPS` in `lib/apps.ts`, and register them in `components/window/appComponents.tsx`.
