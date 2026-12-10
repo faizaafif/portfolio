@@ -27,11 +27,19 @@ export const APP_COMPONENTS: Record<AppId, ComponentType> = {
     () => import("@/components/apps/ProjectReadme").then((m) => m.SmartDeskReadme),
     { loading: Loading },
   ),
+  "readme-career_consultant": dynamic(
+    () => import("@/components/apps/ProjectReadme").then((m) => m.CareerConsultantReadme),
+    { loading: Loading },
+  ),
   "case-ugao": dynamic(() => import("@/components/apps/CaseStudy").then((m) => m.UgaoCaseStudy), {
     loading: Loading,
   }),
   "case-smart_desk": dynamic(
     () => import("@/components/apps/CaseStudy").then((m) => m.SmartDeskCaseStudy),
+    { loading: Loading },
+  ),
+  "case-career_consultant": dynamic(
+    () => import("@/components/apps/CaseStudy").then((m) => m.CareerConsultantCaseStudy),
     { loading: Loading },
   ),
 };

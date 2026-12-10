@@ -12,8 +12,10 @@ export type AppId =
   | "recruiter"
   | "readme-ugao"
   | "readme-smart_desk"
+  | "readme-career_consultant"
   | "case-ugao"
-  | "case-smart_desk";
+  | "case-smart_desk"
+  | "case-career_consultant";
 
 export type IconKind =
   | "monitor"
@@ -63,10 +65,22 @@ export const APPS: Record<AppId, AppMeta> = {
     width: 600,
     icon: "folder",
   },
+  "readme-career_consultant": {
+    id: "readme-career_consultant",
+    title: "ai_career_consultant/README.md",
+    width: 600,
+    icon: "folder",
+  },
   "case-ugao": { id: "case-ugao", title: "ugao/CASE_STUDY.md", width: 760, icon: "document" },
   "case-smart_desk": {
     id: "case-smart_desk",
     title: "smart_desk/CASE_STUDY.md",
+    width: 760,
+    icon: "document",
+  },
+  "case-career_consultant": {
+    id: "case-career_consultant",
+    title: "ai_career_consultant/CASE_STUDY.md",
     width: 760,
     icon: "document",
   },
@@ -107,6 +121,7 @@ export const DEEP_LINKS: Record<string, AppId> = {
   terminal: "terminal",
   ugao: "readme-ugao",
   smart_desk: "readme-smart_desk",
+  career_consultant: "readme-career_consultant",
 };
 
 export const TASKBAR_HEIGHT = 52;

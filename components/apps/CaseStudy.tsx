@@ -182,3 +182,7 @@ export function UgaoCaseStudy() {
 export function SmartDeskCaseStudy() {
   return <CaseStudy project={byId("smart_desk")} />;
 }
+
+export function CareerConsultantCaseStudy() {
+  return <CaseStudy project={byId("career_consultant")} />;
+}

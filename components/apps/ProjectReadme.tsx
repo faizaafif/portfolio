@@ -27,9 +27,7 @@ function Readme({ project }: { project: Project }) {
       <ChipList items={project.tags} label="Tech stack" />
 
       <div className="flex flex-wrap gap-3 pt-1">
-        <Button onClick={() => open(project.id === "ugao" ? "case-ugao" : "case-smart_desk")}>
-          Read case study
-        </Button>
+        <Button onClick={() => open(`case-${project.id}`)}>Read case study</Button>
         <LinkButton variant="secondary" href={project.github} external>
           GitHub <ExternalIcon size={16} />
         </LinkButton>
@@ -69,4 +67,8 @@ export function UgaoReadme() {
 
 export function SmartDeskReadme() {
   return <Readme project={byId("smart_desk")} />;
+}
+
+export function CareerConsultantReadme() {
+  return <Readme project={byId("career_consultant")} />;
 }
