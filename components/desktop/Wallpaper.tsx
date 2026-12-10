@@ -2,9 +2,8 @@
 
 import { useDesktop } from "@/lib/windowStore";
 
-/** Pure CSS/SVG wallpaper: sky gradient, soft clouds, two rolling hills. Clicking it deselects icons and closes the start menu. */
+/** Pure CSS/SVG wallpaper: sky gradient, soft clouds, two rolling hills. Clicking it closes the start menu. */
 export function Wallpaper() {
-  const selectIcon = useDesktop((s) => s.selectIcon);
   const setStartOpen = useDesktop((s) => s.setStartOpen);
 
   return (
@@ -12,7 +11,6 @@ export function Wallpaper() {
       aria-hidden="true"
       className="wallpaper absolute inset-0 overflow-hidden"
       onPointerDown={() => {
-        selectIcon(null);
         setStartOpen(false);
       }}
     >

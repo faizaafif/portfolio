@@ -18,7 +18,6 @@ type DesktopStore = {
   windows: WindowState[];
   topZ: number;
   startOpen: boolean;
-  selectedIcon: string | null;
   toast: Toast | null;
 
   open: (id: AppId, opts?: { maximized?: boolean }) => void;
@@ -30,7 +29,6 @@ type DesktopStore = {
   setBounds: (id: AppId, b: { x: number; y: number; width: number; height: number }) => void;
 
   setStartOpen: (open: boolean) => void;
-  selectIcon: (key: string | null) => void;
   showToast: (message: string, ms?: number) => void;
 };
 
@@ -81,7 +79,6 @@ export const useDesktop = create<DesktopStore>((set, get) => ({
   windows: [],
   topZ: 10,
   startOpen: false,
-  selectedIcon: null,
   toast: null,
 
   open: (id, opts) => {
@@ -151,7 +148,6 @@ export const useDesktop = create<DesktopStore>((set, get) => ({
     set({ windows: get().windows.map((w) => (w.id === id ? { ...w, ...b } : w)) }),
 
   setStartOpen: (open) => set({ startOpen: open }),
-  selectIcon: (key) => set({ selectedIcon: key }),
   showToast: (message, ms = 2400) => {
     const id = ++toastSeq;
     set({ toast: { id, message } });
