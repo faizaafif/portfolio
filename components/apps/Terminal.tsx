@@ -108,7 +108,7 @@ export default function Terminal() {
     let out: Line[];
     if (cmd === "help") {
       out = helpLines();
-    } else if (cmd === "stats" || cmd === "cat cp_stats.txt") {
+    } else if (["stats", "cp_stats.txt", "cat cp_stats.txt"].includes(cmd)) {
       out = statsLines().slice(1, -2);
     } else if (cmd === "whoami") {
       out = [{ kind: "out", text: `${profile.name}: ${profile.role}` }];
