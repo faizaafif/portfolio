@@ -1,4 +1,4 @@
-# faiza.afif: portfolio
+# faiza: portfolio
 
 Static site built from a private spec (`PORTFOLIO_SPEC.md`, kept locally and not in the repo). Plain HTML, CSS and vanilla JS, with no build step.
 

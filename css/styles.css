@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Faiza Afif — Portfolio
+   Faiza — Portfolio
    Design tokens follow PORTFOLIO_SPEC.md §2
    ========================================================================== */
 
@@ -236,7 +236,7 @@ h1, h2, h3, h4, p { margin: 0; }
   color: var(--bg);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 15px;
+  font-size: 19px;
   letter-spacing: -0.02em;
 }
 .brand-name {
