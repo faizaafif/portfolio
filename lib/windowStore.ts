@@ -27,6 +27,7 @@ type DesktopStore = {
   minimize: (id: AppId) => void;
   toggleMaximize: (id: AppId) => void;
   move: (id: AppId, x: number, y: number) => void;
+  setBounds: (id: AppId, b: { x: number; y: number; width: number; height: number }) => void;
 
   setStartOpen: (open: boolean) => void;
   selectIcon: (key: string | null) => void;
@@ -146,6 +147,9 @@ export const useDesktop = create<DesktopStore>((set, get) => ({
   move: (id, x, y) =>
     set({ windows: get().windows.map((w) => (w.id === id ? { ...w, x, y } : w)) }),
 
+  setBounds: (id, b) =>
+    set({ windows: get().windows.map((w) => (w.id === id ? { ...w, ...b } : w)) }),
+
   setStartOpen: (open) => set({ startOpen: open }),
   selectIcon: (key) => set({ selectedIcon: key }),
   showToast: (message, ms = 2400) => {
@@ -165,6 +169,38 @@ export function selectFocusedId(state: DesktopStore): AppId | null {
     if (!best || w.z > best.z) best = w;
   }
   return best?.id ?? null;
+}
+
+export const MIN_WINDOW_WIDTH = 320;
+export const MIN_WINDOW_HEIGHT = 200;
+
+export type ResizeDir = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
+
+/**
+ * New bounds while resizing from `dir`, starting from `start` and moved by (dx, dy).
+ * Keeps the minimum size and stays inside the screen above the taskbar
+ * (an edge that already starts off-screen may stay where it is).
+ */
+export function resizeBounds(
+  start: { x: number; y: number; width: number; height: number },
+  dir: ResizeDir,
+  dx: number,
+  dy: number,
+) {
+  const { w: vw, h: vh } = viewport();
+  const maxBottom = Math.max(vh - TASKBAR_HEIGHT, start.y + start.height);
+  const maxRight = Math.max(vw, start.x + start.width);
+  let left = start.x;
+  let top = start.y;
+  let right = start.x + start.width;
+  let bottom = start.y + start.height;
+
+  if (dir.includes("e")) right = clamp(right + dx, left + MIN_WINDOW_WIDTH, maxRight);
+  if (dir.includes("w")) left = clamp(left + dx, Math.min(0, start.x), right - MIN_WINDOW_WIDTH);
+  if (dir.includes("s")) bottom = clamp(bottom + dy, top + MIN_WINDOW_HEIGHT, maxBottom);
+  if (dir.includes("n")) top = clamp(top + dy, 0, bottom - MIN_WINDOW_HEIGHT);
+
+  return { x: left, y: top, width: right - left, height: bottom - top };
 }
 
 /** Keep a window's title bar reachable: y ≥ 0 and at least 120px visible horizontally. */

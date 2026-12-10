@@ -45,7 +45,7 @@ export const welcome = {
     "Hi, I'm Faiza. Final-year CSE at MIT-WPU, Pune. I've shipped AI features inside an enterprise ITSM product at BMC and built a crop disease detector that explains its own decisions.",
   primaryCta: "Explore My Work",
   secondaryCta: "Open Desktop",
-  hint: "tip: double-click icons · drag windows by their title bar",
+  hint: "tip: double-click icons · drag title bars to move · drag edges to resize",
 } as const;
 
 /* ------------------------------------------------------------------ */
