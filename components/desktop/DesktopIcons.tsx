@@ -5,7 +5,7 @@ import { DESKTOP_ICONS, type AppId } from "@/lib/apps";
 import { useDesktop } from "@/lib/windowStore";
 import { AppIcon } from "@/components/icons/AppIcons";
 
-/** Left column of desktop icons (a 4-column home-screen grid on phones). */
+/** Desktop icons in columns that wrap above the taskbar (a 4-column home-screen grid on phones). */
 export function DesktopIcons() {
   const selected = useDesktop((s) => s.selectedIcon);
   const selectIcon = useDesktop((s) => s.selectIcon);
@@ -19,7 +19,7 @@ export function DesktopIcons() {
 
   return (
     <nav aria-label="Desktop">
-      <ul className="relative z-[1] grid w-fit grid-cols-1 gap-2.5 p-3 max-md:w-full max-md:grid-cols-4 max-md:gap-y-4 max-md:px-4 max-md:pt-6">
+      <ul className="relative z-[1] grid w-fit gap-2.5 p-3 md:h-[calc(100dvh-52px)] md:grid-flow-col md:grid-rows-[repeat(auto-fill,97px)] max-md:w-full max-md:grid-cols-4 max-md:gap-y-4 max-md:px-4 max-md:pt-6">
         {DESKTOP_ICONS.map((icon) => {
           const key = icon.label;
           const isSelected = selected === key;
