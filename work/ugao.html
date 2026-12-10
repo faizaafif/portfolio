@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ugao: case study · Faiza Afif</title>
+  <meta name="description" content="Ugao: a crop disease detector that explains its own decisions with Grad-CAM. EfficientNet-B4 across 4 crops and 21 classes. Case study by Faiza Afif.">
+  <meta name="theme-color" content="#0B0D0C">
+  <meta property="og:title" content="Ugao: a crop disease detector that explains itself">
+  <meta property="og:image" content="https://[domain]/assets/og-image.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/case.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav case-nav">
+    <div class="container">
+      <a class="brand" href="../index.html" aria-label="Faiza Afif, home">
+        <span class="brand-mark" aria-hidden="true">FA</span>
+        <span class="brand-name">faiza.afif</span>
+      </a>
+      <a class="back-link" href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All work</a>
+      <a class="btn btn-outline" style="height:42px;padding:0 18px;font-size:14px" href="../assets/resume.pdf" download="Faiza_Afif_Resume.pdf">Resume</a>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="case-hero">
+      <span class="tag" style="color:var(--accent);border-color:rgba(200,245,96,.4)">Featured · Capstone</span>
+      <h1>Ugao</h1>
+      <p class="case-pitch">A crop disease detector that explains its own decisions.</p>
+      <dl class="case-meta">
+        <div><dt class="label">Role</dt><dd>AI/ML engineer: model training, Grad-CAM, severity scoring</dd></div>
+        <div><dt class="label">Team</dt><dd class="placeholder">[team size / members]</dd></div>
+        <div><dt class="label">Timeline</dt><dd class="placeholder">[timeline]</dd></div>
+        <div><dt class="label">Stack</dt><dd>PyTorch · EfficientNet-B4 · OpenCV</dd></div>
+      </dl>
+    </section>
+
+    <div class="case-body">
+      <section class="case-section">
+        <h2><span class="label">01</span>Problem</h2>
+        <div class="prose">
+          <p>A disease label on its own isn't enough to act on. Ugao classifies the disease and also shows <strong>where on the leaf</strong> the model is looking, plus how severe the infection is.</p>
+          <p class="todo">[Faiza: who the users are, what they do today, and why existing tools fall short.]</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2><span class="label">02</span>Approach &amp; architecture</h2>
+        <div class="prose">
+          <p>An image classifier fine-tuned on <strong>4 crops and 21 classes</strong>, with Grad-CAM run on every prediction and a severity score computed from the result.</p>
+          <div class="pipeline" role="list" aria-label="Ugao pipeline">
+            <div class="pipe-step" role="listitem"><span class="label">Input</span><b>Leaf photo</b><span>Uploaded image</span></div>
+            <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="pipe-step" role="listitem"><span class="label">Prep</span><b>Preprocessing</b><span class="placeholder">[resize / augmentation]</span></div>
+            <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="pipe-step hl" role="listitem"><span class="label">Model</span><b>EfficientNet-B4</b><span>21-class classifier</span></div>
+            <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="pipe-step hl" role="listitem"><span class="label">Explain</span><b>Grad-CAM</b><span>Heatmap over the leaf</span></div>
+            <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="pipe-step" role="listitem"><span class="label">Output</span><b>Severity score</b><span>Disease + confidence</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2><span class="label">03</span>Key decisions &amp; trade-offs</h2>
+        <div class="prose">
+          <p class="todo">[Faiza: why EfficientNet-B4 over smaller/larger backbones · how severity is computed from the heatmap · how class imbalance across the 21 classes was handled · accuracy vs. inference-time trade-off.]</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2><span class="label">04</span>Results</h2>
+        <div class="prose">
+          <div class="metric-grid">
+            <div class="metric"><b><span class="placeholder">[test accuracy]</span>%</b><span>test accuracy, 21 classes</span></div>
+            <div class="metric"><b class="placeholder">[ms]</b><span>inference per image</span></div>
+            <div class="metric"><b class="placeholder">[dataset size]</b><span>training images</span></div>
+            <div class="metric"><b>4 · 21</b><span>crops · classes</span></div>
+          </div>
+          <p style="margin-top:20px" class="placeholder">[demo GIF]</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2><span class="label">05</span>What I'd do differently</h2>
+        <div class="prose"><p class="todo">[Faiza: learnings and next steps.]</p></div>
+      </section>
+
+      <section class="case-section">
+        <h2><span class="label">06</span>Links</h2>
+        <div class="case-links">
+          <a class="btn btn-primary" href="[live demo URL]">Try the live demo <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn btn-outline" href="https://github.com/faizaafif/Ugao" target="_blank" rel="noopener">GitHub repo</a>
+        </div>
+      </section>
+    </div>
+
+    <a class="next-case" href="smart-desk.html">
+      <span><span class="label">Next case study</span><b>Smart Desk</b></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </main>
+</body>
+</html>

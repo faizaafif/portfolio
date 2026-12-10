@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Desk: case study · Faiza Afif</title>
+  <meta name="description" content="Smart Desk: plain-English ticket queries via HelixGPT, built during Faiza Afif's software engineering internship at BMC Software.">
+  <meta name="theme-color" content="#0B0D0C">
+  <meta property="og:title" content="Smart Desk: AI inside an enterprise ITSM product">
+  <meta property="og:image" content="https://[domain]/assets/og-image.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/case.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav case-nav">
+    <div class="container">
+      <a class="brand" href="../index.html" aria-label="Faiza Afif, home">
+        <span class="brand-mark" aria-hidden="true">FA</span>
+        <span class="brand-name">faiza.afif</span>
+      </a>
+      <a class="back-link" href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All work</a>
+      <a class="btn btn-outline" style="height:42px;padding:0 18px;font-size:14px" href="../assets/resume.pdf" download="Faiza_Afif_Resume.pdf">Resume</a>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="case-hero">
+      <span class="tag">Internship · BMC Software</span>
+      <h1>Smart Desk</h1>
+      <p class="case-pitch">Plain-English ticket queries via HelixGPT.</p>
+      <dl class="case-meta">
+        <div><dt class="label">Role</dt><dd>Software engineering intern</dd></div>
+        <div><dt class="label">Team</dt><dd class="placeholder">[team]</dd></div>
+        <div><dt class="label">Timeline</dt><dd class="placeholder">[dates]</dd></div>
+        <div><dt class="label">Stack</dt><dd>Angular · NX · RX SDK · Azure OpenAI</dd></div>
+      </dl>
+    </section>
+
+    <div class="case-body">
+      <section class="case-section">
+        <h2><span class="label">01</span>Problem</h2>
+        <div class="prose">
+          <p>Service-desk agents work from large ticket queues. Smart Desk lets them ask for what they need in plain English, for example <strong>"Show P1 tickets breaching SLA today"</strong>, instead of building filters by hand.</p>
+          <p class="todo">[Faiza: the agent's workflow before Smart Desk, in terms that are already public.]</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2><span class="label">02</span>Approach &amp; architecture</h2>
+        <div class="prose">
+          <p>Front-end components built in Angular inside an NX monorepo on the RX SDK, wired into Innovation Studio processes, with HelixGPT (Azure OpenAI) answering the queries.</p>
+          <div class="pipeline" role="list" aria-label="Smart Desk flow">
+            <div class="pipe-step" role="listitem"><span class="label">Agent</span><b>Plain-English query</b><span>Floating chat toggle</span></div>
+            <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="pipe-step hl" role="listitem"><span class="label">AI</span><b>HelixGPT</b><span>Azure OpenAI</span></div>
+            <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="pipe-step" role="listitem"><span class="label">Logic</span><b>Innovation Studio process</b><span>Fetches matching tickets</span></div>
+            <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="pipe-step hl" role="listitem"><span class="label">UI</span><b>Dynamic Table · Work Summary</b><span>Angular components</span></div>
+          </div>
+          <p class="todo" style="margin-top:16px">[Faiza: confirm this flow and that every name here is public.]</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2><span class="label">03</span>Key decisions &amp; trade-offs</h2>
+        <div class="prose">
+          <ul>
+            <li>Built <strong>Dynamic Table, Loader and Work Summary</strong> as reusable components wired into Innovation Studio processes.</li>
+            <li>Shipped the <strong>floating HelixGPT chat toggle</strong> at the SDK/Angular level rather than per page.</li>
+            <li>Untangled the <strong>RX SDK, Maven and NX monorepo</strong> setup first, because the rest of the work depended on it.</li>
+          </ul>
+          <p class="todo">[Faiza: the "why" behind each choice and what was traded off.]</p>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2><span class="label">04</span>Results</h2>
+        <div class="prose"><p class="todo">[Faiza: real, shareable outcomes only (shipped? adopted by which team? any measured impact?).]</p></div>
+      </section>
+
+      <section class="case-section">
+        <h2><span class="label">05</span>What I'd do differently</h2>
+        <div class="prose"><p class="todo">[Faiza: learnings.]</p></div>
+      </section>
+
+      <section class="case-section">
+        <h2><span class="label">06</span>Links</h2>
+        <div class="prose"><p>Internal BMC Software project, so there's no public repo or demo. Happy to walk through it in an interview.</p></div>
+      </section>
+    </div>
+
+    <a class="next-case" href="ugao.html">
+      <span><span class="label">Next case study</span><b>Ugao</b></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </main>
+</body>
+</html>
