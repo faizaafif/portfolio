@@ -45,7 +45,7 @@ export const welcome = {
     "Hi, I'm Faiza. Final-year CSE at MIT-WPU, Pune. I've shipped AI features inside an enterprise ITSM product at BMC and built a crop disease detector that explains its own decisions.",
   primaryCta: "Explore My Work",
   secondaryCta: "Open Desktop",
-  hint: "tip: double-click icons · drag title bars to move · drag edges to resize",
+  hint: "tip: double-click icons · drag edges to resize",
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -94,17 +94,28 @@ export const projects: Project[] = [
     kicker: "CAPSTONE · TEAM OF 3",
     title: "Ugao: crop disease detection",
     pitch:
-      "Upload a leaf photo and get the disease, its severity, and a LayerCAM heatmap showing why the model decided that. Then ask follow-up questions in English, Hindi or Marathi.",
+      "Upload a leaf photo and get the disease, how much of the leaf is affected, a LayerCAM heatmap showing why the model decided that, and a weather-based risk score. Then ask a farming chatbot follow-up questions in English, Hindi or Marathi.",
     facts: [
       { label: "role", value: "AI/ML engineer (model training, LayerCAM, severity estimation)" },
-      { label: "scope", value: "4 crops · 21 disease classes" },
+      { label: "scope", value: "Apple, corn, potato, tomato · 21 disease classes" },
       {
         label: "results",
         value:
-          "98.5% on PlantVillage test · 66.9% on a 918-image real-field holdout · [ms] per image",
+          "98.5% on PlantVillage test · 65.2% on PlantDoc field photos (from 37.9%) · 66.9% on a 918-image PlantSeg holdout",
       },
+      { label: "tested", value: "130+ pytest tests · MIT licence" },
     ],
-    tags: ["EfficientNet-B4", "PyTorch", "LayerCAM", "OpenCV", "Streamlit", "SQLite", "Ollama"],
+    tags: [
+      "EfficientNet-B4",
+      "PyTorch",
+      "LayerCAM",
+      "MobileSAM",
+      "OpenCV",
+      "Streamlit",
+      "SQLite",
+      "Gemini",
+      "Ollama",
+    ],
     github: "https://github.com/faizaafif/Ugao",
     demo: {
       src: "/ugao-demo.gif",
@@ -119,57 +130,87 @@ export const projects: Project[] = [
         },
         { label: "team", value: "Team of 3" },
         { label: "timeline", value: "[timeline]" },
-        { label: "stack", value: "PyTorch · OpenCV · Streamlit · SQLite · Gemini · Ollama" },
+        {
+          label: "stack",
+          value:
+            "PyTorch · OpenCV · MobileSAM · Streamlit · SQLite · OpenWeatherMap · Gemini · Ollama",
+        },
       ],
       problem: [
         "A leaf-disease classifier can look excellent in the lab and still fail in a farmer's field. Trained on PlantVillage, the model scored **98.5%** on its test set, but only **37.9%** on real field photos (PlantDoc).",
-        "A label alone also isn't advice. Ugao shows **where on the leaf** the disease is, estimates **how much of the leaf is affected**, and answers follow-up questions in English, Hindi and Marathi.",
+        "A label alone also isn't advice. Ugao shows **where on the leaf** the disease is, estimates **how much of the leaf is affected**, scores the **risk given today's weather**, and answers follow-up questions in English, Hindi and Marathi.",
       ],
       approach: {
         intro: [
-          "An ImageNet-pretrained **EfficientNet-B4** fine-tuned in PyTorch to classify **21 disease classes** across apple, corn, potato and tomato leaves, wrapped in a Streamlit app.",
+          "An ImageNet-pretrained **EfficientNet-B4** fine-tuned in PyTorch on **21 classes** of apple, corn, potato and tomato leaves. It was first trained on PlantVillage lab photos (19,134 train · 4,101 val · 4,100 test), then fine-tuned on **5,187 field photos from five public datasets**: PlantDoc, Plant Pathology 2021, CD&S corn, Tomato-Village and an Irish potato set.",
+          "The app is built in Streamlit. Each photo goes through two stages:",
         ],
         pipelines: [
           {
+            title: "Diagnosis",
             steps: [
-              { label: "input", title: "Leaf photo", detail: "Uploaded in the app" },
+              { label: "input", title: "Leaf photo + crop", detail: "The farmer picks the crop" },
+              {
+                label: "check",
+                title: "Photo quality",
+                detail: "Too small, dark, bright or blurry → retake",
+              },
               {
                 label: "model",
                 title: "EfficientNet-B4",
-                detail: "21-class classifier",
+                detail: "Crop's classes only · 4-view averaging",
                 highlight: true,
               },
               {
                 label: "explain",
                 title: "LayerCAM",
-                detail: "Heatmaps fused across two blocks",
+                detail: "Two blocks fused, flip-averaged",
                 highlight: true,
               },
-              { label: "severity", title: "Affected leaf area", detail: "OpenCV HSV segmentation" },
-              { label: "advise", title: "Farming chatbot", detail: "Gemini, Llama 3.1 fallback" },
+            ],
+          },
+          {
+            title: "Advice",
+            steps: [
+              {
+                label: "severity",
+                title: "Affected leaf area",
+                detail: "MobileSAM leaf outline + OpenCV HSV lesions",
+              },
+              { label: "risk", title: "Risk score", detail: "Disease, severity and live weather" },
+              {
+                label: "advise",
+                title: "Farming chatbot",
+                detail: "Gemini, local Llama 3.1 fallback",
+              },
             ],
           },
         ],
         bullets: [
-          "**App:** Streamlit with hashed-password accounts and SQLite storage.",
-          "**Risk:** a weather-based disease risk score from the OpenWeatherMap API.",
-          "**Chatbot:** English, Hindi and Marathi, on Gemini with a local Llama 3.1 fallback via Ollama.",
+          "**Risk:** 100 × (0.45 × disease probability + 0.25 × severity + 0.30 × weather). The weather part uses OpenWeatherMap humidity, rainfall and temperature, scored against each disease's favourable range. It is a documented advisory rule, not a trained forecast.",
+          "**Chatbot guardrails:** answers about a result come only from the result on screen and the disease information file. A separate yes/no check politely refuses non-farming questions, and answers that mention a pesticide dose get a warning note.",
+          "**Accounts:** passwords hashed with scrypt, login tokens stored only as SHA-256 hashes, slow-down after repeated wrong passwords, and every query scoped to its owner. Farms, crops, detection history and chats live in SQLite.",
         ],
       },
       decisions: [
-        "**Closing the lab-to-field gap.** Fine-tuned on PlantDoc field photos while replaying PlantVillage images, which raised field accuracy from 37.9% to 65.2%.",
-        "**Testing on data the model had never seen.** Scored on a separate 918-image PlantSeg holdout, hash-deduplicated so near-duplicate images couldn't leak in from training.",
-        "**LayerCAM instead of a single-layer heatmap.** Fusing LayerCAM maps from two network blocks raised lesion focus from 1.52× to 1.87× the leaf average.",
-        "**Severity from segmentation, not the heatmap.** Severity is the affected leaf area measured with OpenCV HSV segmentation.",
-        "**A local fallback for the chatbot.** Gemini first, with Llama 3.1 running locally through Ollama as a fallback.",
+        "**Closing the lab-to-field gap.** Fine-tuning on field photos raised PlantDoc accuracy from 37.9% to 65.2%. Training photos were capped at 300 per class per source so no single dataset dominates.",
+        "**Testing on data the model had never seen.** Scored on a separate 918-image PlantSeg holdout. Near-duplicates (perceptual hash, mirrored images included) of any training photo were removed so they couldn't leak in.",
+        "**The farmer picks the crop.** Only that crop's classes are compared, so a tomato leaf can never be called corn rust. Each photo is also scored as four copies (as is, mirrored, upside down, centre zoom), which lifts PlantSeg accuracy from 66.9% to 68.6%.",
+        '**Saying "unclear" instead of guessing.** Photos that are too small, dark, bright or blurry, or predictions below 60% confidence or with under a 15-point lead over the runner-up, ask the farmer for a new photo.',
+        "**LayerCAM instead of Grad-CAM.** Grad-CAM on the last block showed one or two big blobs, so leaves with many small spots looked wrong. LayerCAM weights each position by its own gradient, so separate spots show up separately. Fusing two blocks and averaging over flipped copies then raised heat on lesions from 1.52× (one block) to 1.87× the leaf average.",
+        '**Severity from segmentation, not the heatmap.** Lesion area ÷ leaf area, with OpenCV HSV rules: Mild under 10%, Moderate 10–25%, Severe 25%+. On field photos, green grass merged into the "leaf", so MobileSAM (optional) outlines the diagnosed leaf from a point near the heatmap peak. Healthy leaves measure a median of 0.0%.',
+        '**Marathi through translation.** Llama 3.1 8B doesn\'t officially support Marathi, so the question is translated to English with NLLB-200, answered, and translated back. A farming glossary fixes terms NLLB got wrong (कांदा came out as "peanut").',
       ],
       decisionsTodo:
         "[Faiza: why EfficientNet-B4 over other backbones, and anything you traded away for these choices.]",
       results: [
-        { value: "98.5%", label: "PlantVillage test accuracy, 21 classes" },
+        {
+          value: "98.5%",
+          label: "PlantVillage test accuracy, 21 classes (98.7% with 4-view averaging)",
+        },
         { value: "65.2%", label: "PlantDoc field accuracy, up from 37.9%" },
-        { value: "66.9%", label: "918-image PlantSeg holdout (real field photos)" },
-        { value: "1.87×", label: "lesion focus vs. leaf average (up from 1.52×)" },
+        { value: "66.9%", label: "918-image PlantSeg holdout (68.6% with 4-view averaging)" },
+        { value: "1.87×", label: "heat on lesions vs. leaf average (up from 1.52×)" },
         { value: "130+", label: "pytest tests" },
         { value: "[ms]", label: "inference per image" },
       ],
