@@ -22,3 +22,9 @@ npm-debug.log*
 
 # Private planning docs
 PORTFOLIO_SPEC.md
+DESKTOP_OS_MASTER_PROMPT.md
+# Next.js
+.next/
+out/
+*.tsbuildinfo
+.vercel

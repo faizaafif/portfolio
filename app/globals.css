@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background: #1663d6;
+    color: #1b1b2f;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5236b8;
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Wallpaper ---------- */
+
+.wallpaper {
+  background: linear-gradient(180deg, #1663d6 0%, #2f86e8 32%, #74b8f2 62%, #9acdf5 100%);
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fff;
+  filter: blur(9px);
+}
+
+/* ---------- Desktop icons ---------- */
+
+.icon-label {
+  text-shadow:
+    1px 0 0 #1b1b2f,
+    -1px 0 0 #1b1b2f,
+    0 1px 0 #1b1b2f,
+    0 -1px 0 #1b1b2f,
+    1px 1px 0 #1b1b2f;
+}
+
+.desktop-icon:focus-visible {
+  outline: 2px dashed #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- Text effects ---------- */
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #1b1b2f;
+}
+
+.blink-cursor,
+.term-cursor {
+  animation: blink 1.05s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.toast-in {
+  animation: toast-in 0.18s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Skills globe ---------- */
+
+.globe {
+  --tile: 64px;
+  position: relative;
+  height: 400px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 12px;
+}
+.globe.is-dragging {
+  cursor: grabbing;
+}
+.globe:focus-visible {
+  outline: 2px solid #5236b8;
+  outline-offset: -4px;
+}
+
+@media (max-width: 767px) {
+  .globe {
+    --tile: 48px;
+    height: 320px;
+  }
+}
+
+.globe-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.globe-tile {
+  position: absolute;
+  left: calc(var(--tile) / -2);
+  top: calc(var(--tile) / -2);
+  width: var(--tile);
+  height: var(--tile);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.globe-tile.is-front {
+  pointer-events: auto;
+}
+
+.globe-tile-inner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 22%;
+  border: 2px solid #1b1b2f;
+  background: var(--tile-bg, #fff);
+  box-shadow: 2px 2px 0 #1b1b2f;
+  transition: transform 0.2s ease;
+}
+.globe-tile-inner img {
+  width: 58%;
+  height: 58%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.globe-tile-text {
+  font-family: var(--font-mono), monospace;
+  font-weight: 700;
+  font-size: calc(var(--tile) * 0.24);
+  color: var(--tile-fg, #1b1b2f);
+}
+
+.globe-tile.is-front:hover .globe-tile-inner {
+  transform: scale(1.15);
+}
+.globe-tile::after {
+  content: attr(data-name);
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translate(-50%, 4px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 2px solid #1b1b2f;
+  background: #fff;
+  color: #1b1b2f;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+.globe-tile.is-front:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,479 @@
+/**
+ * ALL copy and data for the site lives here, so it can be updated in one place.
+ *
+ * Text conventions (rendered by components/ui/Rich.tsx):
+ *   **bold**        → emphasised text
+ *   [placeholder]   → shown as a visible purple placeholder until real data is filled in
+ *
+ * Facts come from Faiza's resume (public/resume.pdf). Don't add numbers that aren't there.
+ */
+
+export const profile = {
+  name: "Faiza",
+  monogram: "F",
+  role: "AI/ML software engineer",
+  tagline: "I build AI people actually use",
+  email: "faizaa.tech@gmail.com",
+  github: { handle: "faizaafif", url: "https://github.com/faizaafif" },
+  linkedin: {
+    handle: "faiza-063119288",
+    url: "https://www.linkedin.com/in/faiza-063119288/",
+  },
+  leetcode: { handle: "faizaa_", url: "https://leetcode.com/u/faizaa_/" },
+  resumeUrl: "/resume.pdf",
+  resumeFileName: "Faiza_Resume.pdf",
+  location: "Pune, India",
+  education: "Final-year B.Tech CSE, MIT World Peace University, Pune",
+  graduation: "Graduating June 2027",
+  availability: "Open to SDE and ML roles",
+  domain: "[domain]",
+} as const;
+
+export const seo = {
+  title: "Faiza — AI/ML Software Engineer",
+  description:
+    "Faiza: final-year CSE at MIT-WPU, Pune. AI/ML-focused software engineer who built AI features for BMC Helix Smart Desk and Ugao, a crop disease detector that explains its own decisions. Open to SDE and ML roles, 2027.",
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Welcome.exe                                                        */
+/* ------------------------------------------------------------------ */
+
+export const welcome = {
+  headline: ["I build AI", "people", "actually", "use."],
+  intro:
+    "Hi, I'm Faiza. Final-year CSE at MIT-WPU, Pune. I've shipped AI features inside an enterprise ITSM product at BMC and built a crop disease detector that explains its own decisions.",
+  primaryCta: "Explore My Work",
+  secondaryCta: "Open Desktop",
+  hint: "tip: double-click icons · drag windows by their title bar",
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Projects                                                           */
+/* ------------------------------------------------------------------ */
+
+export type Fact = { label: string; value: string };
+export type PipelineStep = { label: string; title: string; detail: string; highlight?: boolean };
+export type Metric = { value: string; label: string };
+
+export type CaseStudy = {
+  meta: Fact[];
+  problem: string[];
+  approach: {
+    intro: string[];
+    pipelines: { title?: string; steps: PipelineStep[] }[];
+    bullets?: string[];
+  };
+  decisions: string[];
+  decisionsTodo?: string;
+  results: Metric[];
+  resultsNote?: string;
+  learnings: string[];
+  links: { label: string; href: string }[];
+  linksNote?: string;
+};
+
+export type Project = {
+  id: "ugao" | "smart_desk";
+  folder: string;
+  kicker: string;
+  title: string;
+  pitch: string;
+  facts: Fact[];
+  tags: string[];
+  github: string;
+  /** Set `ready: true` once the file is in /public, so the site never requests a missing file. */
+  demo?: { src: string; alt: string; ready: boolean };
+  caseStudy: CaseStudy;
+};
+
+export const projects: Project[] = [
+  {
+    id: "ugao",
+    folder: "ugao",
+    kicker: "CAPSTONE · TEAM OF 3",
+    title: "Ugao: crop disease detection",
+    pitch:
+      "Upload a leaf photo and get the disease, its severity, and a LayerCAM heatmap showing why the model decided that. Then ask follow-up questions in English, Hindi or Marathi.",
+    facts: [
+      { label: "role", value: "AI/ML engineer (model training, LayerCAM, severity estimation)" },
+      { label: "scope", value: "4 crops · 21 disease classes" },
+      {
+        label: "results",
+        value:
+          "98.5% on PlantVillage test · 66.9% on a 918-image real-field holdout · [ms] per image",
+      },
+    ],
+    tags: ["EfficientNet-B4", "PyTorch", "LayerCAM", "OpenCV", "Streamlit", "SQLite", "Ollama"],
+    github: "https://github.com/faizaafif/Ugao",
+    demo: {
+      src: "/ugao-demo.gif",
+      alt: "Ugao demo: a leaf photo turning into a disease heatmap",
+      ready: false,
+    },
+    caseStudy: {
+      meta: [
+        {
+          label: "role",
+          value: "AI/ML engineer: model training, LayerCAM explainability, severity estimation",
+        },
+        { label: "team", value: "Team of 3" },
+        { label: "timeline", value: "[timeline]" },
+        { label: "stack", value: "PyTorch · OpenCV · Streamlit · SQLite · Gemini · Ollama" },
+      ],
+      problem: [
+        "A leaf-disease classifier can look excellent in the lab and still fail in a farmer's field. Trained on PlantVillage, the model scored **98.5%** on its test set, but only **37.9%** on real field photos (PlantDoc).",
+        "A label alone also isn't advice. Ugao shows **where on the leaf** the disease is, estimates **how much of the leaf is affected**, and answers follow-up questions in English, Hindi and Marathi.",
+      ],
+      approach: {
+        intro: [
+          "An ImageNet-pretrained **EfficientNet-B4** fine-tuned in PyTorch to classify **21 disease classes** across apple, corn, potato and tomato leaves, wrapped in a Streamlit app.",
+        ],
+        pipelines: [
+          {
+            steps: [
+              { label: "input", title: "Leaf photo", detail: "Uploaded in the app" },
+              {
+                label: "model",
+                title: "EfficientNet-B4",
+                detail: "21-class classifier",
+                highlight: true,
+              },
+              {
+                label: "explain",
+                title: "LayerCAM",
+                detail: "Heatmaps fused across two blocks",
+                highlight: true,
+              },
+              { label: "severity", title: "Affected leaf area", detail: "OpenCV HSV segmentation" },
+              { label: "advise", title: "Farming chatbot", detail: "Gemini, Llama 3.1 fallback" },
+            ],
+          },
+        ],
+        bullets: [
+          "**App:** Streamlit with hashed-password accounts and SQLite storage.",
+          "**Risk:** a weather-based disease risk score from the OpenWeatherMap API.",
+          "**Chatbot:** English, Hindi and Marathi, on Gemini with a local Llama 3.1 fallback via Ollama.",
+        ],
+      },
+      decisions: [
+        "**Closing the lab-to-field gap.** Fine-tuned on PlantDoc field photos while replaying PlantVillage images, which raised field accuracy from 37.9% to 65.2%.",
+        "**Testing on data the model had never seen.** Scored on a separate 918-image PlantSeg holdout, hash-deduplicated so near-duplicate images couldn't leak in from training.",
+        "**LayerCAM instead of a single-layer heatmap.** Fusing LayerCAM maps from two network blocks raised lesion focus from 1.52× to 1.87× the leaf average.",
+        "**Severity from segmentation, not the heatmap.** Severity is the affected leaf area measured with OpenCV HSV segmentation.",
+        "**A local fallback for the chatbot.** Gemini first, with Llama 3.1 running locally through Ollama as a fallback.",
+      ],
+      decisionsTodo:
+        "[Faiza: why EfficientNet-B4 over other backbones, and anything you traded away for these choices.]",
+      results: [
+        { value: "98.5%", label: "PlantVillage test accuracy, 21 classes" },
+        { value: "65.2%", label: "PlantDoc field accuracy, up from 37.9%" },
+        { value: "66.9%", label: "918-image PlantSeg holdout (real field photos)" },
+        { value: "1.87×", label: "lesion focus vs. leaf average (up from 1.52×)" },
+        { value: "130+", label: "pytest tests" },
+        { value: "[ms]", label: "inference per image" },
+      ],
+      learnings: [
+        "[Faiza: learnings and next steps, e.g. what it would take to close the remaining field gap.]",
+      ],
+      links: [
+        { label: "GitHub repo", href: "https://github.com/faizaafif/Ugao" },
+        { label: "Live demo", href: "[live demo URL]" },
+      ],
+    },
+  },
+  {
+    id: "smart_desk",
+    folder: "smart_desk",
+    kicker: "INTERNSHIP · BMC SOFTWARE",
+    title: "Smart Desk",
+    pitch:
+      "An AI-first ITSM workspace for service-desk agents and managers, where agents ask about tickets in plain language through HelixGPT.",
+    facts: [
+      { label: "built", value: "Dynamic Table, Loader and Work Summary components" },
+      {
+        label: "shipped",
+        value: "HelixGPT Chat as a floating toggle widget (RX SDK/Angular level)",
+      },
+      { label: "fixed", value: "CSS scoping between Angular Split panes and Bootstrap" },
+      { label: "set up", value: "Angular/NX monorepo + RX SDK Maven toolchain" },
+    ],
+    tags: ["Angular", "NX", "RX SDK", "HelixGPT", "Azure OpenAI"],
+    github: "https://github.com/faizaafif",
+    caseStudy: {
+      meta: [
+        { label: "role", value: "Software trainee intern, BMC Helix" },
+        { label: "team", value: "[team]" },
+        { label: "timeline", value: "Jan – Jun 2026 (six months)" },
+        { label: "stack", value: "Angular · NX · RX SDK · Maven · Azure OpenAI" },
+      ],
+      problem: [
+        'Smart Desk is an AI-first ITSM workspace for service-desk agents and managers, built on BMC Helix. Agents need ticket data in front of them, and a way to ask about it in plain language, for example **"Show P1 tickets breaching SLA today"**.',
+        "[Faiza: the agent's workflow before Smart Desk, in terms that are already public.]",
+      ],
+      approach: {
+        intro: [
+          "Angular UI in an NX monorepo on the RX SDK. Two pieces of my work fit together in the workspace:",
+        ],
+        pipelines: [
+          {
+            title: "Ticket data in the workspace",
+            steps: [
+              { label: "logic", title: "Innovation Studio processes", detail: "BMC Helix" },
+              { label: "data", title: "ITSM ticket data", detail: "Surfaced to the UI" },
+              {
+                label: "ui",
+                title: "Dynamic Table · Loader · Work Summary",
+                detail: "Reusable Angular components",
+                highlight: true,
+              },
+            ],
+          },
+          {
+            title: "Plain-language ticket queries",
+            steps: [
+              { label: "agent", title: "Floating toggle widget", detail: "RX SDK + Angular level" },
+              { label: "ai", title: "HelixGPT Chat", detail: "Azure OpenAI", highlight: true },
+              {
+                label: "answer",
+                title: "Ticket query results",
+                detail: "On demand, in the workspace",
+              },
+            ],
+          },
+        ],
+      },
+      decisions: [
+        "Built **Dynamic Table, Loader and Work Summary** as reusable Angular components, wired into BMC Helix Innovation Studio processes.",
+        "Integrated **HelixGPT Chat as a floating toggle widget** at the RX SDK and Angular level, so agents can open it on demand.",
+        "Resolved **CSS scoping conflicts** between Angular Split panes and Bootstrap utility classes, keeping the multi-pane layout consistent across views.",
+        "Set up the **Angular/NX monorepo and RX SDK Maven toolchain** (missing vendor packages, RX_SDK_HOME misconfiguration, Angular CLI conflicts). That setup became the base for later feature work.",
+      ],
+      decisionsTodo: '[Faiza: the "why" behind each choice and what was traded off.]',
+      results: [],
+      resultsNote:
+        "[Faiza: real, shareable outcomes only (shipped? adopted by which team? any measured impact?).]",
+      learnings: ["[Faiza: learnings.]"],
+      links: [],
+      linksNote:
+        "Internal BMC Software project, so there's no public repo or demo. Happy to walk through it in an interview.",
+    },
+  },
+];
+
+/** Entries in the Projects file explorer. competitive_programming opens the Terminal. */
+export const projectFolders = [
+  { name: "ugao", opens: "readme-ugao" },
+  { name: "smart_desk", opens: "readme-smart_desk" },
+  { name: "competitive_programming", opens: "terminal" },
+] as const;
+
+/* ------------------------------------------------------------------ */
+/* Terminal (competitive programming)                                 */
+/* ------------------------------------------------------------------ */
+
+export const cpStats = {
+  command: "cat cp_stats.txt",
+  rows: [
+    { key: "languages", value: "C++, Java" },
+    { key: "problems solved", value: "120+ (LeetCode)" },
+    { key: "leetcode", value: "85 easy · 31 medium · 4 hard" },
+    { key: "favourite topics", value: "graphs, DP" },
+  ],
+  profileUrl: "https://leetcode.com/u/faizaa_/",
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Skills                                                             */
+/* ------------------------------------------------------------------ */
+
+const DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
+const SI = "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/";
+
+export type GlobeSkill = { name: string; src?: string; text?: string; bg?: string; fg?: string };
+
+/** Ordered by importance: the first 24 are shown on phones. */
+export const globeSkills: GlobeSkill[] = [
+  { name: "Python", src: DEV + "python/python-original.svg" },
+  { name: "C++", src: DEV + "cplusplus/cplusplus-original.svg" },
+  { name: "Java", src: DEV + "java/java-original.svg" },
+  { name: "PyTorch", src: DEV + "pytorch/pytorch-original.svg" },
+  { name: "TypeScript", src: DEV + "typescript/typescript-original.svg" },
+  { name: "JavaScript", src: DEV + "javascript/javascript-original.svg" },
+  { name: "React", src: DEV + "react/react-original.svg", bg: "#20232A" },
+  { name: "TensorFlow", src: DEV + "tensorflow/tensorflow-original.svg" },
+  { name: "OpenCV", src: DEV + "opencv/opencv-original.svg" },
+  { name: "FastAPI", src: DEV + "fastapi/fastapi-original.svg" },
+  { name: "Azure OpenAI / OpenAI", text: "AI", bg: "#1B1B2F", fg: "#F8F7FB" },
+  { name: "Docker", src: DEV + "docker/docker-original.svg" },
+  { name: "AWS", src: DEV + "amazonwebservices/amazonwebservices-original.svg" },
+  { name: "Angular", src: DEV + "angularjs/angularjs-original.svg" },
+  { name: "Next.js", src: DEV + "nextjs/nextjs-original.svg" },
+  { name: "Node.js", src: DEV + "nodejs/nodejs-original.svg" },
+  { name: "scikit-learn", src: DEV + "scikitlearn/scikitlearn-original.svg" },
+  { name: "PostgreSQL", src: DEV + "postgresql/postgresql-original.svg" },
+  { name: "MongoDB", src: DEV + "mongodb/mongodb-original.svg" },
+  { name: "Git", src: DEV + "git/git-original.svg" },
+  { name: "GitHub", src: DEV + "github/github-original.svg" },
+  { name: "Linux", src: DEV + "linux/linux-original.svg" },
+  { name: "Express", src: DEV + "express/express-original.svg" },
+  { name: "Nx", src: SI + "nx.svg" },
+  { name: "Tailwind CSS", src: DEV + "tailwindcss/tailwindcss-original.svg" },
+  { name: "Figma", src: DEV + "figma/figma-original.svg" },
+  { name: "Prisma", src: DEV + "prisma/prisma-original.svg" },
+  { name: "Supabase", src: DEV + "supabase/supabase-original.svg" },
+  { name: "Tesseract OCR", text: "OCR", bg: "#5236B8", fg: "#FFFFFF" },
+  { name: "SQLite", src: DEV + "sqlite/sqlite-original.svg" },
+  { name: "Streamlit", src: DEV + "streamlit/streamlit-original.svg" },
+  { name: "Ollama", src: SI + "ollama.svg" },
+  { name: "Maven", src: DEV + "maven/maven-original.svg" },
+  { name: "HTML5", src: DEV + "html5/html5-original.svg" },
+  { name: "CSS3", src: DEV + "css3/css3-original.svg" },
+];
+
+/** Core skills repeated so the sphere looks full (30–45 tiles, no invented skills). */
+export const globeRepeats = ["Python", "C++", "React", "PyTorch", "Java", "TypeScript"];
+
+export const skillGroups: { title: string; items: string[] }[] = [
+  { title: "LANGUAGES", items: ["C++", "Java", "Python", "TypeScript", "JavaScript", "SQL", "C"] },
+  {
+    title: "AI / ML",
+    items: [
+      "PyTorch",
+      "TensorFlow",
+      "EfficientNet",
+      "LayerCAM",
+      "OpenCV",
+      "scikit-learn",
+      "Gemini",
+      "Ollama",
+    ],
+  },
+  {
+    title: "WEB",
+    items: ["React", "Next.js", "Angular", "NX", "FastAPI", "Node.js", "Express", "Streamlit"],
+  },
+  {
+    title: "DATA & TOOLS",
+    items: [
+      "PostgreSQL",
+      "MongoDB",
+      "SQLite",
+      "Prisma",
+      "Supabase",
+      "Git",
+      "Maven",
+      "Docker",
+      "AWS",
+      "Linux",
+      "Figma",
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* About.txt                                                          */
+/* ------------------------------------------------------------------ */
+
+export const about = {
+  file: "about_me.txt",
+  paragraph:
+    "I'm a final-year computer science student at MIT World Peace University, Pune. I like building AI that people can trust and actually use, and I've been doing competitive programming in C++ and Java for years.",
+  facts: [
+    { label: "education", value: "B.Tech CSE, MIT-WPU · 2023–2027 · CGPA 8.16" },
+    {
+      label: "internship",
+      value: "Software trainee intern, BMC Software (BMC Helix) · Jan–Jun 2026",
+    },
+    { label: "looking for", value: "SDE and ML roles, 2027" },
+    { label: "based in", value: "Pune, India" },
+  ] satisfies Fact[],
+};
+
+/* ------------------------------------------------------------------ */
+/* Resume.pdf                                                         */
+/* ------------------------------------------------------------------ */
+
+export const resume = {
+  file: "resume.pdf",
+  blurb: "One page: experience, projects, skills and education. Updated December 2026.",
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Contact.app                                                        */
+/* ------------------------------------------------------------------ */
+
+export const contact = {
+  heading: "Let's talk.",
+  blurb: "Hiring for an SDE or ML role? I usually reply within a day.",
+  rows: [
+    { key: "email", display: profile.email, href: `mailto:${profile.email}`, copy: profile.email },
+    {
+      key: "github",
+      display: profile.github.handle,
+      href: profile.github.url,
+      copy: profile.github.url,
+    },
+    {
+      key: "linkedin",
+      display: profile.linkedin.handle,
+      href: profile.linkedin.url,
+      copy: profile.linkedin.url,
+    },
+  ],
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Play.exe: Big-O quiz                                               */
+/* ------------------------------------------------------------------ */
+
+export const quiz = {
+  title: "BIG-O QUIZ",
+  questions: [
+    {
+      q: "Binary search on a sorted array?",
+      options: ["O(n)", "O(log n)", "O(n log n)"],
+      answer: 1,
+    },
+    { q: "Two nested loops over n items?", options: ["O(n²)", "O(2n)", "O(n)"], answer: 0 },
+    { q: "Average hash-map lookup?", options: ["O(log n)", "O(n)", "O(1)"], answer: 2 },
+  ],
+  perfect: "Perfect score. You might be a competitive programmer.",
+  partial: (score: number, total: number) =>
+    `You got ${score}/${total}. Faiza would have got ${total}/${total}.`,
+};
+
+/* ------------------------------------------------------------------ */
+/* Recruiter mode                                                     */
+/* ------------------------------------------------------------------ */
+
+export const recruiter = {
+  badge: "RECRUITER MODE · 30-SECOND VERSION",
+  heading: "Faiza — AI/ML software engineer",
+  sub: "Final-year B.Tech CSE, MIT World Peace University, Pune (CGPA 8.16) · Graduating June 2027 · Open to SDE and ML roles",
+  cards: [
+    {
+      title: "EXPERIENCE",
+      body: "Software trainee intern, BMC Software (BMC Helix), Jan–Jun 2026. Built Angular UI components and integrated the HelixGPT chat for Smart Desk, an AI-first ITSM workspace.",
+    },
+    {
+      title: "TOP PROJECT",
+      body: "Ugao: crop disease detection, 4 crops and 21 classes, EfficientNet-B4 with LayerCAM explanations. 98.5% on PlantVillage test, 66.9% on real field photos.",
+    },
+    {
+      title: "PROBLEM SOLVING",
+      body: "Competitive programmer in C++ and Java. 120+ LeetCode problems (85 easy · 31 medium · 4 hard).",
+    },
+    {
+      title: "STACK",
+      body: "Python, PyTorch, FastAPI · Angular, React, Next.js · C++, Java · SQL, MongoDB",
+    },
+  ],
+  explore: "Explore the desktop instead",
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Mobile                                                             */
+/* ------------------------------------------------------------------ */
+
+export const mobileToast = "Best explored on a laptop. Tap Recruiter mode for the quick version.";
