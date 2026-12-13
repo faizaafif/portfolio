@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
-import { START_ITEMS } from "@/lib/apps";
+import { DESKTOP_ICONS, START_ITEMS } from "@/lib/apps";
+import { useFavourites } from "@/lib/iconStore";
+import { StarIcon } from "@/components/icons/UiIcons";
 import { profile } from "@/lib/content";
 import { useDesktop } from "@/lib/windowStore";
 import { Monogram } from "./Monogram";
@@ -10,6 +12,10 @@ export function StartMenu({ anchorRef }: { anchorRef: RefObject<HTMLButtonElemen
   const openState = useDesktop((s) => s.startOpen);
   const setStartOpen = useDesktop((s) => s.setStartOpen);
   const open = useDesktop((s) => s.open);
+  const favourites = useFavourites((s) => s.favourites);
+  const pinned = favourites
+    .map((id) => DESKTOP_ICONS.find((i) => i.opens === id))
+    .filter((i) => i !== undefined);
   const menuRef = useRef<HTMLDivElement>(null);
 
   // Focus the first item on open; close on outside click.
@@ -65,7 +71,7 @@ export function StartMenu({ anchorRef }: { anchorRef: RefObject<HTMLButtonElemen
     <div
       ref={menuRef}
       onKeyDown={onMenuKeyDown}
-      className="absolute bottom-[58px] left-1.5 z-[9500] w-[300px] max-w-[calc(100vw-12px)] overflow-hidden rounded-xl border-2 border-ink bg-window-bg shadow-window"
+      className="absolute bottom-[58px] left-1.5 z-[9500] max-h-[calc(100dvh-70px)] w-[300px] max-w-[calc(100vw-12px)] overflow-y-auto overscroll-contain rounded-xl border-2 border-ink bg-window-bg shadow-window"
     >
       <div className="flex items-center gap-3 border-b-2 border-ink bg-titlebar px-4 py-3">
         <Monogram size={40} />
@@ -75,6 +81,30 @@ export function StartMenu({ anchorRef }: { anchorRef: RefObject<HTMLButtonElemen
         </div>
       </div>
       <ul role="menu" aria-label="Start menu" className="py-1">
+        {pinned.length > 0 && (
+          <>
+            <li
+              role="presentation"
+              className="px-4 pb-1 pt-2 font-mono text-[11px] font-bold tracking-wider text-purple"
+            >
+              FAVOURITES
+            </li>
+            {pinned.map((item) => (
+              <li key={`fav-${item.opens}`} role="none">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => open(item.opens)}
+                  className="flex h-11 w-full items-center gap-2 px-4 text-left font-mono text-sm text-ink hover:bg-purple-soft focus-visible:bg-purple-soft"
+                >
+                  <StarIcon size={15} filled className="text-purple" />
+                  {item.label}
+                </button>
+              </li>
+            ))}
+            <li role="separator" className="my-1 border-t-2 border-ink/15" />
+          </>
+        )}
         {START_ITEMS.map((item) => (
           <li key={item.label} role="none">
             <button

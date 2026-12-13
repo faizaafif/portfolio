@@ -544,6 +544,51 @@ export const about = {
 };
 
 /* ------------------------------------------------------------------ */
+/* Desktop icon properties (right-click → Properties)                 */
+/* ------------------------------------------------------------------ */
+
+export type IconProperties = { type: string; description: string };
+
+/** Keyed by the app each desktop icon opens (see DESKTOP_ICONS in lib/apps.ts). */
+export const iconProperties: Record<string, IconProperties> = {
+  welcome: {
+    type: "Application",
+    description: "Welcome.exe: who I am and what I build, on one screen. Start here.",
+  },
+  projects: {
+    type: "File folder",
+    description:
+      "My projects: Ugao, Smart Desk and AI Career Consultant, each with a README and a case study, plus a competitive-programming terminal.",
+  },
+  education: {
+    type: "File folder",
+    description: "College, Class 12 and Class 10: schools, years and scores.",
+  },
+  skills: {
+    type: "Application",
+    description:
+      "Skills.app: a 3D globe of the languages, frameworks and tools I use, with the full list by category below it.",
+  },
+  about: {
+    type: "Text document",
+    description:
+      "About.txt: a short intro covering what I study, what I like building and what I'm looking for.",
+  },
+  resume: {
+    type: "PDF document",
+    description: "Resume.pdf: my one-page resume. View it here or download it.",
+  },
+  contact: {
+    type: "Application",
+    description: "Contact.app: email, LinkedIn, GitHub and LeetCode, each with a one-click copy.",
+  },
+  play: {
+    type: "Application",
+    description: "Play.exe: a three-question Big-O quiz.",
+  },
+};
+
+/* ------------------------------------------------------------------ */
 /* Education folder                                                   */
 /* ------------------------------------------------------------------ */
 
