@@ -101,6 +101,8 @@ function Pet() {
   const [facing, setFacing] = useState<1 | -1>(-1);
   const [message, setMessage] = useState<Message | null>(null);
   const [rests, setRests] = useState(0);
+  /** Pointer on the cat (or keyboard focus): show the "click me" label. */
+  const [hint, setHint] = useState(false);
   const [nextDecks] = useState(createDecks);
   const hovering = useRef(false);
   const request = useRef(0);
@@ -116,8 +118,8 @@ function Pet() {
 
   const walking = walkMs > 0;
   useEffect(() => {
-    if (reducedMotion || message) {
-      // Stop where it is: freeze the position mid-stride.
+    if (reducedMotion || message || hint) {
+      // Stop where it is (talking, or the pointer is on it): freeze the position mid-stride.
       if (walking && petRef.current) {
         setX(petRef.current.getBoundingClientRect().left);
         setWalkMs(0);
@@ -141,7 +143,7 @@ function Pet() {
       rand(3000, 9000),
     );
     return () => window.clearTimeout(t);
-  }, [reducedMotion, message, walking, walkMs, x, rests, bounds]);
+  }, [reducedMotion, message, hint, walking, walkMs, x, rests, bounds]);
 
   // Keep it on screen when the window changes size.
   useEffect(() => {
@@ -193,13 +195,30 @@ function Pet() {
           type="button"
           onClick={() => void say()}
           aria-label={`${petMessages.name}, the desktop cat. Click for a message.`}
-          title={`${petMessages.name}: click me`}
+          onPointerEnter={() => setHint(true)}
+          onPointerLeave={() => setHint(false)}
+          onFocus={(e) => setHint(e.currentTarget.matches(":focus-visible"))}
+          onBlur={() => setHint(false)}
           className={`block rounded ${walking ? "pet-walk" : ""}`}
           style={{ transform: `scaleX(${facing})` }}
         >
           <PetSprite scale={SCALE} />
         </button>
       </div>
+
+      {/* Hover label above the cat; like the bubble, it sits on top of windows. */}
+      {hint && !message && (
+        <span
+          aria-hidden="true"
+          style={{
+            bottom: TASKBAR_HEIGHT + PET_ROWS * SCALE + 6,
+            left: x + PET_WIDTH / 2,
+          }}
+          className="pet-hint pointer-events-none fixed z-[8900] -translate-x-1/2 whitespace-nowrap rounded border-2 border-ink bg-paper px-2 py-0.5 font-mono text-xs text-ink shadow-hard"
+        >
+          {petMessages.name} : click me
+        </span>
+      )}
 
       {/* The cat stays behind windows, but the bubble it shows when clicked sits on top, like a
           tooltip, so a window never cuts it off. */}

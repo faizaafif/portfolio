@@ -1,5 +1,5 @@
 /**
- * Pixel, the desktop pet: an original 19×16 pixel cat, drawn as SVG squares so it stays crisp
+ * pixi, the desktop pet: an original 19×16 pixel cat, drawn as SVG squares so it stays crisp
  * at any size. Each row is the left half of the face and body, mirrored, plus the tail.
  */
 const COLORS: Record<string, string> = {

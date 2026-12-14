@@ -169,8 +169,9 @@ html[data-tod="night"] .wallpaper[data-wallpaper="auto"] .moon {
   }
 }
 
-.pet-bubble {
-  animation: pet-bubble-in 0.25s ease-out;
+.pet-bubble,
+.pet-hint {
+  animation: pet-bubble-in 0.15s ease-out;
 }
 
 /* Desktop "Refresh": the icons blink, as on a real desktop. */

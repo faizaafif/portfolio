@@ -759,7 +759,7 @@ export const mobileToast = "Best explored on a laptop. Tap Recruiter mode for th
  * everything else is here. Facts are kept to well-established ones.
  */
 export const petMessages = {
-  name: "Pixel",
+  name: "pixi",
   water: [
     "Hydration check: have a sip of water.",
     "Psst. When did you last drink some water?",
