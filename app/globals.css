@@ -20,15 +20,132 @@
 
 /* ---------- Wallpaper ---------- */
 
+/* Day is the base sky; sunset and night skies fade in over it (gradients can't be transitioned). */
 .wallpaper {
+  --cloud: #fff;
+  --hill-back-top: #8cc84b;
+  --hill-back-bottom: #3e8a22;
+  --hill-front-top: #6db33f;
+  --hill-front-bottom: #2f6e1a;
   background: linear-gradient(180deg, #1663d6 0%, #2f86e8 32%, #74b8f2 62%, #9acdf5 100%);
+}
+
+.wallpaper[data-wallpaper="sunset"] {
+  --cloud: #ffd6c2;
+  --hill-back-top: #9a8a3c;
+  --hill-back-bottom: #4f4a1c;
+  --hill-front-top: #6f7a2c;
+  --hill-front-bottom: #33401a;
+}
+
+.wallpaper[data-wallpaper="night"] {
+  --cloud: #3c4a7a;
+  --hill-back-top: #2f5a3a;
+  --hill-back-bottom: #14301e;
+  --hill-front-top: #23492c;
+  --hill-front-bottom: #0c2213;
+}
+
+.sky,
+.stars,
+.sun,
+.moon {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.sky,
+.stars {
+  inset: 0;
+}
+
+.sky-sunset {
+  background: linear-gradient(
+    180deg,
+    #3b2a6b 0%,
+    #8e3f8a 30%,
+    #e06a6a 58%,
+    #f6a75e 80%,
+    #ffd38a 100%
+  );
+}
+
+.sky-night {
+  background: linear-gradient(180deg, #070b24 0%, #121a45 40%, #22306a 75%, #34457f 100%);
+}
+
+.wallpaper[data-wallpaper="sunset"] .sky-sunset,
+.wallpaper[data-wallpaper="sunset"] .sun,
+.wallpaper[data-wallpaper="night"] .sky-night,
+.wallpaper[data-wallpaper="night"] .stars,
+.wallpaper[data-wallpaper="night"] .moon {
+  opacity: 1;
+}
+
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fff8dc;
+  box-shadow: 0 0 6px rgba(255, 248, 220, 0.8);
+}
+
+.sun {
+  left: 82%;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff1b8 0%, #ffc15e 55%, #ff9a4a 100%);
+  box-shadow: 0 0 60px 24px rgba(255, 170, 90, 0.55);
+}
+
+.moon {
+  left: 28%;
+  top: 10%;
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  background: #f4efd8;
+  box-shadow:
+    inset -12px -6px 0 0 #d9d2b4,
+    0 0 40px 10px rgba(244, 239, 216, 0.25);
 }
 
 .cloud {
   position: absolute;
   border-radius: 9999px;
-  background: #fff;
+  background: var(--cloud);
   filter: blur(9px);
+  transition: background-color 0.8s ease;
+}
+
+.hill-back-top {
+  stop-color: var(--hill-back-top);
+}
+.hill-back-bottom {
+  stop-color: var(--hill-back-bottom);
+}
+.hill-front-top {
+  stop-color: var(--hill-front-top);
+}
+.hill-front-bottom {
+  stop-color: var(--hill-front-bottom);
+}
+
+/* Desktop "Refresh": the icons blink, as on a real desktop. */
+@keyframes icons-refresh {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.icons-refresh {
+  animation: icons-refresh 0.35s ease-out;
 }
 
 /* ---------- Desktop icons ---------- */

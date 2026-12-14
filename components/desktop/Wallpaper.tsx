@@ -1,19 +1,64 @@
 "use client";
 
+import { useWallpaper } from "@/lib/wallpaperStore";
 import { useDesktop } from "@/lib/windowStore";
 
-/** Pure CSS/SVG wallpaper: sky gradient, soft clouds, two rolling hills. Clicking it closes the start menu. */
+/** Stars for the night wallpaper: [left %, top %, size px]. */
+const STARS: [number, number, number][] = [
+  [6, 8, 2],
+  [14, 22, 3],
+  [22, 6, 2],
+  [29, 31, 2],
+  [37, 12, 3],
+  [44, 25, 2],
+  [51, 5, 2],
+  [57, 18, 3],
+  [63, 33, 2],
+  [69, 9, 2],
+  [76, 27, 3],
+  [82, 14, 2],
+  [88, 36, 2],
+  [94, 7, 3],
+  [10, 40, 2],
+  [33, 44, 2],
+  [48, 38, 3],
+  [72, 46, 2],
+  [91, 24, 2],
+  [18, 14, 2],
+];
+
+/**
+ * Pure CSS/SVG wallpaper: sky gradient, soft clouds, two rolling hills, in a day, sunset or night
+ * version (right-click the desktop to switch). Clicking it closes the start menu.
+ */
 export function Wallpaper() {
   const setStartOpen = useDesktop((s) => s.setStartOpen);
+  const wallpaper = useWallpaper((s) => s.wallpaper);
 
   return (
     <div
       aria-hidden="true"
+      data-wallpaper={wallpaper}
       className="wallpaper absolute inset-0 overflow-hidden"
       onPointerDown={() => {
         setStartOpen(false);
       }}
     >
+      <div className="sky sky-sunset" />
+      <div className="sky sky-night" />
+
+      <div className="stars">
+        {STARS.map(([left, top, size], i) => (
+          <span
+            key={i}
+            className="star"
+            style={{ left: `${left}%`, top: `${top}%`, width: size, height: size }}
+          />
+        ))}
+      </div>
+      <span className="sun" />
+      <span className="moon" />
+
       <span
         className="cloud"
         style={{ top: "9%", right: "12%", width: 220, height: 70, opacity: 0.85 }}
@@ -42,12 +87,12 @@ export function Wallpaper() {
       >
         <defs>
           <linearGradient id="hill-back" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#8CC84B" />
-            <stop offset="1" stopColor="#3E8A22" />
+            <stop offset="0" className="hill-back-top" />
+            <stop offset="1" className="hill-back-bottom" />
           </linearGradient>
           <linearGradient id="hill-front" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#6DB33F" />
-            <stop offset="1" stopColor="#2F6E1A" />
+            <stop offset="0" className="hill-front-top" />
+            <stop offset="1" className="hill-front-bottom" />
           </linearGradient>
         </defs>
         <path

@@ -2,6 +2,7 @@
 
 import { DESKTOP_ICONS } from "@/lib/apps";
 import { useFavourites, useIconMenu } from "@/lib/iconStore";
+import { useWallpaper } from "@/lib/wallpaperStore";
 import { useDesktop } from "@/lib/windowStore";
 import { AppIcon } from "@/components/icons/AppIcons";
 import { StarIcon } from "@/components/icons/UiIcons";
@@ -11,10 +12,15 @@ export function DesktopIcons() {
   const open = useDesktop((s) => s.open);
   const openMenu = useIconMenu((s) => s.openMenu);
   const favourites = useFavourites((s) => s.favourites);
+  // "Refresh" from the desktop menu remounts the icons so they blink in again.
+  const refreshes = useWallpaper((s) => s.refreshes);
 
   return (
     <nav aria-label="Desktop">
-      <ul className="relative z-[1] grid w-fit gap-2.5 p-3 md:h-[calc(100dvh-52px)] md:grid-flow-col md:grid-rows-[repeat(auto-fill,97px)] max-md:w-full max-md:grid-cols-4 max-md:gap-y-4 max-md:px-4 max-md:pt-6">
+      <ul
+        key={refreshes}
+        className={`${refreshes ? "icons-refresh " : ""}relative z-[1] grid w-fit gap-2.5 p-3 md:h-[calc(100dvh-52px)] md:grid-flow-col md:grid-rows-[repeat(auto-fill,97px)] max-md:w-full max-md:grid-cols-4 max-md:gap-y-4 max-md:px-4 max-md:pt-6`}
+      >
         {DESKTOP_ICONS.map((icon) => {
           const key = icon.label;
           const isFavourite = favourites.includes(icon.opens);

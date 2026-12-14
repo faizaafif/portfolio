@@ -76,6 +76,7 @@ function helpLines(): Line[] {
 
 export default function Terminal() {
   const open = useDesktop((s) => s.open);
+  const close = useDesktop((s) => s.close);
   const [lines, setLines] = useState<Line[]>(statsLines);
   const [value, setValue] = useState("");
   const [focused, setFocused] = useState(false);
@@ -104,6 +105,12 @@ export default function Terminal() {
     const echo: Line = { kind: "cmd", text: raw };
     if (cmd === "") return setLines((l) => [...l, echo]);
     if (cmd === "clear") return setLines([]);
+    // Unlisted: `exit` logs out and closes the Terminal, as a real shell would.
+    if (cmd === "exit" || cmd === "logout") {
+      setLines((l) => [...l, echo, { kind: "out", text: "logout" }]);
+      window.setTimeout(() => close("terminal"), 350);
+      return;
+    }
 
     let out: Line[];
     if (cmd === "help") {
