@@ -20,7 +20,8 @@
 
 /* ---------- Wallpaper ---------- */
 
-/* Day is the base sky; sunset and night skies fade in over it (gradients can't be transitioned). */
+/* Day is the base sky; evening and night skies fade in over it (gradients can't be transitioned).
+   data-wallpaper is the visitor's pick; on "auto", <html data-tod> (set from the clock) decides. */
 .wallpaper {
   --cloud: #fff;
   --hill-back-top: #8cc84b;
@@ -30,7 +31,8 @@
   background: linear-gradient(180deg, #1663d6 0%, #2f86e8 32%, #74b8f2 62%, #9acdf5 100%);
 }
 
-.wallpaper[data-wallpaper="sunset"] {
+.wallpaper[data-wallpaper="evening"],
+html[data-tod="evening"] .wallpaper[data-wallpaper="auto"] {
   --cloud: #ffd6c2;
   --hill-back-top: #9a8a3c;
   --hill-back-bottom: #4f4a1c;
@@ -38,7 +40,8 @@
   --hill-front-bottom: #33401a;
 }
 
-.wallpaper[data-wallpaper="night"] {
+.wallpaper[data-wallpaper="night"],
+html[data-tod="night"] .wallpaper[data-wallpaper="auto"] {
   --cloud: #3c4a7a;
   --hill-back-top: #2f5a3a;
   --hill-back-bottom: #14301e;
@@ -60,7 +63,7 @@
   inset: 0;
 }
 
-.sky-sunset {
+.sky-evening {
   background: linear-gradient(
     180deg,
     #3b2a6b 0%,
@@ -75,11 +78,16 @@
   background: linear-gradient(180deg, #070b24 0%, #121a45 40%, #22306a 75%, #34457f 100%);
 }
 
-.wallpaper[data-wallpaper="sunset"] .sky-sunset,
-.wallpaper[data-wallpaper="sunset"] .sun,
+.wallpaper[data-wallpaper="evening"] .sky-evening,
+html[data-tod="evening"] .wallpaper[data-wallpaper="auto"] .sky-evening,
+.wallpaper[data-wallpaper="evening"] .sun,
+html[data-tod="evening"] .wallpaper[data-wallpaper="auto"] .sun,
 .wallpaper[data-wallpaper="night"] .sky-night,
+html[data-tod="night"] .wallpaper[data-wallpaper="auto"] .sky-night,
 .wallpaper[data-wallpaper="night"] .stars,
-.wallpaper[data-wallpaper="night"] .moon {
+html[data-tod="night"] .wallpaper[data-wallpaper="auto"] .stars,
+.wallpaper[data-wallpaper="night"] .moon,
+html[data-tod="night"] .wallpaper[data-wallpaper="auto"] .moon {
   opacity: 1;
 }
 

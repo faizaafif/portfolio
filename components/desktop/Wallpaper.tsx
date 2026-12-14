@@ -1,6 +1,7 @@
 "use client";
 
-import { useWallpaper } from "@/lib/wallpaperStore";
+import { useEffect } from "react";
+import { timeOfDay, useWallpaper } from "@/lib/wallpaperStore";
 import { useDesktop } from "@/lib/windowStore";
 
 /** Stars for the night wallpaper: [left %, top %, size px]. */
@@ -28,12 +29,28 @@ const STARS: [number, number, number][] = [
 ];
 
 /**
- * Pure CSS/SVG wallpaper: sky gradient, soft clouds, two rolling hills, in a day, sunset or night
- * version (right-click the desktop to switch). Clicking it closes the start menu.
+ * Pure CSS/SVG wallpaper: sky gradient, soft clouds, two rolling hills, in a day, evening or night
+ * version. It follows the visitor's clock unless they pick one from the desktop's right-click menu.
+ * Clicking it closes the start menu.
  */
 export function Wallpaper() {
   const setStartOpen = useDesktop((s) => s.setStartOpen);
   const wallpaper = useWallpaper((s) => s.wallpaper);
+
+  // A script in <head> sets the time of day before the first paint; keep it current while the
+  // page stays open (checked each minute and whenever the tab comes back into view).
+  useEffect(() => {
+    const update = () => {
+      document.documentElement.dataset.tod = timeOfDay();
+    };
+    update();
+    const timer = window.setInterval(update, 60_000);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
 
   return (
     <div
@@ -44,7 +61,7 @@ export function Wallpaper() {
         setStartOpen(false);
       }}
     >
-      <div className="sky sky-sunset" />
+      <div className="sky sky-evening" />
       <div className="sky sky-night" />
 
       <div className="stars">

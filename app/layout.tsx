@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Pixelify_Sans, Space_Mono } from "next/font/google";
 import { seo } from "@/lib/content";
+import { timeOfDayScript } from "@/lib/wallpaperStore";
 import "./globals.css";
 
 const pixel = Pixelify_Sans({
@@ -63,7 +64,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${pixel.variable} ${mono.variable} ${sans.variable}`}>
+    // suppressHydrationWarning: the head script adds data-tod to <html> before React loads.
+    <html
+      lang="en"
+      className={`${pixel.variable} ${mono.variable} ${sans.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Pick the day / evening / night wallpaper from the visitor's clock before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: timeOfDayScript }} />
+      </head>
       <body className="font-sans">{children}</body>
     </html>
   );

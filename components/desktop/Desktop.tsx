@@ -19,10 +19,9 @@ export function Desktop() {
   const openDesktopMenu = useWallpaper((s) => s.openMenu);
 
   // Boot: Welcome.exe is always open. `?app=<name>` opens that window on top; `?mode=recruiter` opens Recruiter mode maximised.
-  // Favourites and the chosen wallpaper live in localStorage; load them once the page is interactive.
+  // Favourites live in localStorage; load them once the page is interactive.
   useEffect(() => {
     void useFavourites.persist.rehydrate();
-    void useWallpaper.persist.rehydrate();
   }, []);
 
   useEffect(() => {
