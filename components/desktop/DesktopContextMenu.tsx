@@ -1,9 +1,12 @@
 "use client";
 
-import { TIMES, timeOfDay, useWallpaper, type WallpaperChoice } from "@/lib/wallpaperStore";
+import { TIMES, timeOfDay, useWallpaper } from "@/lib/wallpaperStore";
 import { ContextMenu, MenuSeparator, menuItemClass } from "./ContextMenu";
 
-/** Right-click menu on the desktop background: Refresh, and a choice of wallpaper. */
+/**
+ * Right-click menu on the desktop background: Refresh, then Day / Evening / Night. The wallpaper
+ * follows the clock, so the time of day it is now is ticked until the visitor picks another.
+ */
 export function DesktopContextMenu() {
   const menu = useWallpaper((s) => s.menu);
   const closeMenu = useWallpaper((s) => s.closeMenu);
@@ -13,14 +16,11 @@ export function DesktopContextMenu() {
 
   if (!menu) return null;
 
-  const now = TIMES.find((t) => t.id === timeOfDay())!.label.toLowerCase();
-  const choices: { id: WallpaperChoice; label: string }[] = [
-    { id: "auto", label: `Current time (${now})` },
-    ...TIMES,
-  ];
+  const now = timeOfDay();
+  const shown = wallpaper === "auto" ? now : wallpaper;
 
   return (
-    <ContextMenu x={menu.x} y={menu.y} label="Desktop options" width={260} onClose={closeMenu}>
+    <ContextMenu x={menu.x} y={menu.y} label="Desktop options" onClose={closeMenu}>
       <li role="none">
         <button type="button" role="menuitem" className={menuItemClass} onClick={refresh}>
           <span className="w-4" aria-hidden="true" />
@@ -29,12 +29,9 @@ export function DesktopContextMenu() {
       </li>
       <MenuSeparator />
       <li role="none">
-        <p aria-hidden="true" className="px-3 pb-1 pt-1.5 font-mono text-xs uppercase text-ink/60">
-          Wallpaper
-        </p>
         <ul role="group" aria-label="Wallpaper">
-          {choices.map((c) => {
-            const checked = c.id === wallpaper;
+          {TIMES.map((c) => {
+            const checked = c.id === shown;
             return (
               <li role="none" key={c.id}>
                 <button
@@ -43,7 +40,8 @@ export function DesktopContextMenu() {
                   aria-checked={checked}
                   className={menuItemClass}
                   onClick={() => {
-                    setWallpaper(c.id);
+                    // Picking the time of day it is now goes back to following the clock.
+                    setWallpaper(c.id === now ? "auto" : c.id);
                     closeMenu();
                   }}
                 >

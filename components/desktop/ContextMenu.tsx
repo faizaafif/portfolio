@@ -18,14 +18,12 @@ export function ContextMenu({
   x,
   y,
   label,
-  width = 220,
   onClose,
   children,
 }: {
   x: number;
   y: number;
   label: string;
-  width?: number;
   onClose: (restoreFocus?: boolean) => void;
   children: ReactNode;
 }) {
@@ -92,10 +90,9 @@ export function ContextMenu({
       style={{
         left: pos?.left ?? x,
         top: pos?.top ?? y,
-        width,
         visibility: pos ? "visible" : "hidden",
       }}
-      className="fixed z-[9600] overflow-hidden rounded-lg border-2 border-ink bg-window-bg py-1 shadow-hard"
+      className="fixed z-[9600] w-[220px] overflow-hidden rounded-lg border-2 border-ink bg-window-bg py-1 shadow-hard"
     >
       <ul role="menu" aria-label={label}>
         {children}
