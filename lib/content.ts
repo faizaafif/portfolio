@@ -744,3 +744,48 @@ export const recruiter = {
 /* ------------------------------------------------------------------ */
 
 export const mobileToast = "Best explored on a laptop. Tap Recruiter mode for the quick version.";
+
+/* ---------- Desktop pet ---------- */
+
+/**
+ * What the desktop pet says, one short bubble at a time. "news" comes live from Hacker News;
+ * everything else is here. Facts are kept to well-established ones.
+ */
+export const petMessages = {
+  name: "Pixel",
+  water: [
+    "Hydration check: have a sip of water.",
+    "Psst. When did you last drink some water?",
+    "Water break! Your brain is about 75% water.",
+    "Stretch, blink, sip some water. Then carry on.",
+  ],
+  facts: [
+    "Octopuses have three hearts and blue blood.",
+    "The first computer “bug” was a real moth, found in the Harvard Mark II in 1947.",
+    "A day on Venus is longer than a year on Venus.",
+    "Botanically, bananas are berries and strawberries aren't.",
+    "Python is named after Monty Python, not the snake.",
+    "Sharks are older than trees.",
+    "The Eiffel Tower grows about 15 cm taller in summer as the iron expands.",
+    "Wombats make cube-shaped poop.",
+    "Cats spend around 12 to 16 hours a day asleep. Goals.",
+    "Honey found in ancient Egyptian tombs was still edible.",
+  ],
+  jokes: [
+    "Why do programmers prefer dark mode? Because light attracts bugs.",
+    "There are 10 kinds of people: those who understand binary and those who don't.",
+    "I'd tell you a UDP joke, but you might not get it.",
+    "A SQL query walks into a bar, goes up to two tables and asks: “Can I join you?”",
+    "Why did the cat sit on the computer? To keep an eye on the mouse.",
+    "How many programmers does it take to change a light bulb? None. That's a hardware problem.",
+  ],
+  info: [
+    "Right-click the desktop to change the wallpaper.",
+    "The wallpaper follows your clock: day, evening or night.",
+    "Open the Terminal and type help to see what it can do.",
+    "Right-click any icon to add it to your favourites.",
+    "Drag a window's edges to resize it.",
+    "Try the 20-20-20 rule: every 20 minutes, look 20 feet away for 20 seconds.",
+  ],
+  newsPrefix: "From Hacker News:",
+} as const;

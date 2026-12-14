@@ -8,6 +8,7 @@ import { useDesktop } from "@/lib/windowStore";
 import { WindowLayer } from "@/components/window/WindowLayer";
 import { DesktopContextMenu } from "./DesktopContextMenu";
 import { DesktopIcons } from "./DesktopIcons";
+import { DesktopPet } from "./DesktopPet";
 import { IconContextMenu } from "./IconContextMenu";
 import { PropertiesDialog } from "./PropertiesDialog";
 import { Taskbar } from "./Taskbar";
@@ -50,6 +51,7 @@ export function Desktop() {
     >
       <Wallpaper />
       <DesktopIcons />
+      <DesktopPet />
       <WindowLayer />
       <IconContextMenu />
       <DesktopContextMenu />
