@@ -13,6 +13,7 @@ export const APP_COMPONENTS: Record<AppId, ComponentType> = {
   welcome: dynamic(() => import("@/components/apps/Welcome"), { loading: Loading }),
   projects: dynamic(() => import("@/components/apps/Projects"), { loading: Loading }),
   education: dynamic(() => import("@/components/apps/Education"), { loading: Loading }),
+  leetcode: dynamic(() => import("@/components/apps/LeetCode"), { loading: Loading }),
   skills: dynamic(() => import("@/components/apps/Skills"), { loading: Loading }),
   about: dynamic(() => import("@/components/apps/About"), { loading: Loading }),
   resume: dynamic(() => import("@/components/apps/Resume"), { loading: Loading }),

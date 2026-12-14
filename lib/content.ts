@@ -413,28 +413,46 @@ export const projects: Project[] = [
   },
 ];
 
-/** Entries in the Projects file explorer. competitive_programming opens the Terminal. */
+/** Entries in the Projects file explorer. */
 export const projectFolders = [
   { name: "ugao", opens: "readme-ugao" },
   { name: "smart_desk", opens: "readme-smart_desk" },
   { name: "ai_career_consultant", opens: "readme-career_consultant" },
-  { name: "competitive_programming", opens: "terminal" },
 ] as const;
 
 /* ------------------------------------------------------------------ */
 /* Terminal (competitive programming)                                 */
 /* ------------------------------------------------------------------ */
 
+/** LeetCode numbers, typed in from the public profile: update them here when they change. */
+export const leetcode = {
+  handle: "faizaa_",
+  url: "https://leetcode.com/u/faizaa_/",
+  asOf: "December 2026",
+  difficulties: [
+    { label: "Easy", solved: 85, color: "#1CB8B8" },
+    { label: "Medium", solved: 31, color: "#F5B300" },
+    { label: "Hard", solved: 4, color: "#EF4743" },
+  ],
+  languages: "C++, Java",
+  topics: "Graphs, dynamic programming",
+};
+
+export const leetcodeSolved = leetcode.difficulties.reduce((n, d) => n + d.solved, 0);
+
 export const cpStats = {
   command: "cat cp_stats.txt",
   rows: [
-    { key: "languages", value: "C++, Java" },
-    { key: "problems solved", value: "120+ (LeetCode)" },
-    { key: "leetcode", value: "85 easy · 31 medium · 4 hard" },
+    { key: "languages", value: leetcode.languages },
+    { key: "problems solved", value: `${leetcodeSolved}+ (LeetCode)` },
+    {
+      key: "leetcode",
+      value: leetcode.difficulties.map((d) => `${d.solved} ${d.label.toLowerCase()}`).join(" · "),
+    },
     { key: "favourite topics", value: "graphs, DP" },
   ],
-  profileUrl: "https://leetcode.com/u/faizaa_/",
-} as const;
+  profileUrl: leetcode.url,
+};
 
 /* ------------------------------------------------------------------ */
 /* Skills                                                             */
@@ -558,11 +576,16 @@ export const iconProperties: Record<string, IconProperties> = {
   projects: {
     type: "File folder",
     description:
-      "My projects: Ugao, Smart Desk and AI Career Consultant, each with a README and a case study, plus a competitive-programming terminal.",
+      "My projects: Ugao, Smart Desk and AI Career Consultant, each with a README and a case study.",
   },
   education: {
     type: "File folder",
     description: "College, Class 12 and Class 10: schools, years and scores.",
+  },
+  leetcode: {
+    type: "File folder",
+    description:
+      "My LeetCode stats: problems solved by difficulty, languages and favourite topics, with a link to my profile.",
   },
   skills: {
     type: "Application",

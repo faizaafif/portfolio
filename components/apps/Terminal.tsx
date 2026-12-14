@@ -33,11 +33,9 @@ const OPENERS: Record<string, { app: AppId; label: string }> = {
   recruiter: { app: "recruiter", label: "Recruiter mode" },
 };
 
-/** One command per project folder (e.g. `ugao`), opening its README. Not this terminal itself. */
+/** One command per project folder (e.g. `ugao`), opening its README. */
 const PROJECT_COMMANDS: Record<string, { app: AppId; label: string }> = Object.fromEntries(
-  projectFolders
-    .filter((f) => f.opens !== "terminal")
-    .map((f) => [f.name, { app: f.opens, label: APPS[f.opens].title }]),
+  projectFolders.map((f) => [f.name, { app: f.opens, label: APPS[f.opens].title }]),
 );
 
 /** Commands that print a profile link and open it in a new tab. */
