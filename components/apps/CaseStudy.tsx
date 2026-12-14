@@ -4,14 +4,14 @@ import { Fragment } from "react";
 import { projects, type Project } from "@/lib/content";
 import { FactsTable, Kicker } from "@/components/ui/Bits";
 import { LinkButton } from "@/components/ui/Button";
-import { Rich, isPlaceholder } from "@/components/ui/Rich";
+import { Rich, isPlaceholder, isShown } from "@/components/ui/Rich";
 import { ArrowIcon, ExternalIcon } from "@/components/icons/UiIcons";
 
-function Section({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
+function Section({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <section className="border-t-2 border-ink/15 py-6">
       <h3 className="mb-3 flex items-baseline gap-3 font-mono text-lg font-bold text-ink">
-        <span className="text-sm text-purple">{n}</span>
+        <span className="text-sm text-purple">{String(n).padStart(2, "0")}</span>
         {title}
       </h3>
       <div className="space-y-3 text-[15.5px] leading-relaxed text-ink-soft">{children}</div>
@@ -54,73 +54,82 @@ function Body({ text }: { text: string }) {
 
 function CaseStudy({ project }: { project: Project }) {
   const cs = project.caseStudy;
-  return (
-    <article className="p-5 sm:p-7">
-      <Kicker>{project.kicker}</Kicker>
-      <h2 className="mt-2 font-mono text-[28px] font-bold leading-tight text-ink">
-        {project.title}
-      </h2>
-      <p className="mt-2 text-base text-ink-soft">{project.pitch}</p>
-      <div className="mt-5">
-        <FactsTable facts={cs.meta} />
-      </div>
+  // Placeholders are left out (see SHOW_PLACEHOLDERS), and so is any section with nothing left.
+  const problem = cs.problem.filter(isShown);
+  const intro = cs.approach.intro.filter(isShown);
+  const bullets = cs.approach.bullets?.filter(isShown) ?? [];
+  const decisions = cs.decisions.filter(isShown);
+  const decisionsTodo = isShown(cs.decisionsTodo) ? cs.decisionsTodo : null;
+  const results = cs.results.filter((m) => isShown(m.value));
+  const resultsNote = isShown(cs.resultsNote) ? cs.resultsNote : null;
+  const learnings = cs.learnings.filter(isShown);
+  const links = cs.links.filter((l) => isShown(l.href));
 
-      <div className="mt-6">
-        <Section n="01" title="Problem">
-          {cs.problem.map((t) => (
-            <Body key={t} text={t} />
-          ))}
-        </Section>
-
-        <Section n="02" title="Approach & architecture">
-          {cs.approach.intro.map((t) => (
-            <Body key={t} text={t} />
-          ))}
-          {cs.approach.pipelines.map((pl, i) => (
-            <div key={i} className="pt-2">
-              {pl.title && <p className="mb-2 font-mono text-sm font-bold text-ink">{pl.title}</p>}
-              <ol
-                className="flex flex-wrap items-stretch gap-2"
-                aria-label={pl.title ?? "Pipeline"}
-              >
-                {pl.steps.map((s, j) => (
-                  <Fragment key={s.title}>
-                    {j > 0 && (
-                      <li
-                        aria-hidden="true"
-                        className="grid place-items-center text-ink-muted max-sm:w-full max-sm:rotate-90"
-                      >
-                        <ArrowIcon size={16} />
-                      </li>
-                    )}
+  const sections: { title: string; body: React.ReactNode }[] = [];
+  if (problem.length)
+    sections.push({
+      title: "Problem",
+      body: problem.map((t) => <Body key={t} text={t} />),
+    });
+  sections.push({
+    title: "Approach & architecture",
+    body: (
+      <>
+        {intro.map((t) => (
+          <Body key={t} text={t} />
+        ))}
+        {cs.approach.pipelines.map((pl, i) => (
+          <div key={i} className="pt-2">
+            {pl.title && <p className="mb-2 font-mono text-sm font-bold text-ink">{pl.title}</p>}
+            <ol className="flex flex-wrap items-stretch gap-2" aria-label={pl.title ?? "Pipeline"}>
+              {pl.steps.map((s, j) => (
+                <Fragment key={s.title}>
+                  {j > 0 && (
                     <li
-                      className={`min-w-[120px] flex-1 rounded-lg border-2 bg-paper px-3 py-2.5 ${
-                        s.highlight ? "border-purple shadow-hard" : "border-ink"
-                      }`}
+                      aria-hidden="true"
+                      className="grid place-items-center text-ink-muted max-sm:w-full max-sm:rotate-90"
                     >
-                      <span className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-                        {s.label}
-                      </span>
-                      <span className="block text-sm font-semibold text-ink">{s.title}</span>
-                      <span className="block text-xs text-ink-muted">{s.detail}</span>
+                      <ArrowIcon size={16} />
                     </li>
-                  </Fragment>
-                ))}
-              </ol>
-            </div>
-          ))}
-          {cs.approach.bullets && <Bullets items={cs.approach.bullets} />}
-        </Section>
-
-        <Section n="03" title="Key decisions & trade-offs">
-          <Bullets items={cs.decisions} />
-          {cs.decisionsTodo && <Todo text={cs.decisionsTodo} />}
-        </Section>
-
-        <Section n="04" title="Results">
-          {cs.results.length > 0 && (
+                  )}
+                  <li
+                    className={`min-w-[120px] flex-1 rounded-lg border-2 bg-paper px-3 py-2.5 ${
+                      s.highlight ? "border-purple shadow-hard" : "border-ink"
+                    }`}
+                  >
+                    <span className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                      {s.label}
+                    </span>
+                    <span className="block text-sm font-semibold text-ink">{s.title}</span>
+                    <span className="block text-xs text-ink-muted">{s.detail}</span>
+                  </li>
+                </Fragment>
+              ))}
+            </ol>
+          </div>
+        ))}
+        {bullets.length > 0 && <Bullets items={bullets} />}
+      </>
+    ),
+  });
+  if (decisions.length || decisionsTodo)
+    sections.push({
+      title: "Key decisions & trade-offs",
+      body: (
+        <>
+          <Bullets items={decisions} />
+          {decisionsTodo && <Todo text={decisionsTodo} />}
+        </>
+      ),
+    });
+  if (results.length || resultsNote)
+    sections.push({
+      title: "Results",
+      body: (
+        <>
+          {results.length > 0 && (
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {cs.results.map((m) => (
+              {results.map((m) => (
                 <li
                   key={m.label}
                   className="rounded-lg border-2 border-ink bg-paper p-3 shadow-hard"
@@ -133,20 +142,24 @@ function CaseStudy({ project }: { project: Project }) {
               ))}
             </ul>
           )}
-          {cs.resultsNote && <Todo text={cs.resultsNote} />}
-        </Section>
-
-        <Section n="05" title="What I'd do differently">
-          {cs.learnings.map((t) => (
-            <Body key={t} text={t} />
-          ))}
-        </Section>
-
-        <Section n="06" title="Links">
+          {resultsNote && <Todo text={resultsNote} />}
+        </>
+      ),
+    });
+  if (learnings.length)
+    sections.push({
+      title: "What I'd do differently",
+      body: learnings.map((t) => <Body key={t} text={t} />),
+    });
+  if (links.length || cs.linksNote)
+    sections.push({
+      title: "Links",
+      body: (
+        <>
           {cs.linksNote && <p>{cs.linksNote}</p>}
-          {cs.links.length > 0 && (
+          {links.length > 0 && (
             <div className="flex flex-wrap gap-3">
-              {cs.links.map((l, i) =>
+              {links.map((l, i) =>
                 isPlaceholder(l.href) ? (
                   <span
                     key={l.label}
@@ -167,7 +180,27 @@ function CaseStudy({ project }: { project: Project }) {
               )}
             </div>
           )}
-        </Section>
+        </>
+      ),
+    });
+
+  return (
+    <article className="p-5 sm:p-7">
+      <Kicker>{project.kicker}</Kicker>
+      <h2 className="mt-2 font-mono text-[28px] font-bold leading-tight text-ink">
+        {project.title}
+      </h2>
+      <p className="mt-2 text-base text-ink-soft">{project.pitch}</p>
+      <div className="mt-5">
+        <FactsTable facts={cs.meta} />
+      </div>
+
+      <div className="mt-6">
+        {sections.map((sec, i) => (
+          <Section key={sec.title} n={i + 1} title={sec.title}>
+            {sec.body}
+          </Section>
+        ))}
       </div>
     </article>
   );

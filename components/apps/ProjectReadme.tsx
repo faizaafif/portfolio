@@ -1,6 +1,6 @@
 "use client";
 
-import { projects, type Project } from "@/lib/content";
+import { SHOW_PLACEHOLDERS, projects, type Project } from "@/lib/content";
 import { useDesktop } from "@/lib/windowStore";
 import { ChipList, FactsTable, Kicker } from "@/components/ui/Bits";
 import { Button, LinkButton } from "@/components/ui/Button";
@@ -36,9 +36,10 @@ function Readme({ project }: { project: Project }) {
   );
 }
 
-/** Demo GIF slot: a visible placeholder until the GIF is added (demo.ready in lib/content.ts). */
+/** Demo GIF slot: left out until the GIF is added (demo.ready in lib/content.ts), or shown as a placeholder. */
 function Demo({ src, alt, ready }: { src: string; alt: string; ready: boolean }) {
   const [failed, setFailed] = useState(!ready);
+  if (failed && !SHOW_PLACEHOLDERS) return null;
   return (
     <div className="grid min-h-[160px] place-items-center overflow-hidden rounded-lg border-2 border-dashed border-ink/40 bg-paper">
       {failed ? (

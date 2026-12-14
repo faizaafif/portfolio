@@ -3,10 +3,17 @@
  *
  * Text conventions (rendered by components/ui/Rich.tsx):
  *   **bold**        → emphasised text
- *   [placeholder]   → shown as a visible purple placeholder until real data is filled in
+ *   [placeholder]   → real data still to be filled in (hidden unless SHOW_PLACEHOLDERS is true)
  *
  * Facts come from Faiza's resume (public/resume.pdf). Don't add numbers that aren't there.
  */
+
+/**
+ * Placeholders ([timeline], [ms], [live demo URL], the "[Faiza: …]" notes, the demo GIF slot)
+ * are hidden on the live site: a fact, line, card or whole case-study section that is only a
+ * placeholder isn't shown. Set this to true to see them all again while filling them in.
+ */
+export const SHOW_PLACEHOLDERS = false;
 
 export const profile = {
   name: "Faiza",

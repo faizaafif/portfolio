@@ -1,5 +1,5 @@
 import type { Fact } from "@/lib/content";
-import { Rich } from "./Rich";
+import { Rich, isShown } from "./Rich";
 
 export function Chip({ children, hard = false }: { children: React.ReactNode; hard?: boolean }) {
   return (
@@ -38,19 +38,21 @@ export function ChipList({
 export function FactsTable({ facts }: { facts: readonly Fact[] }) {
   return (
     <dl className="overflow-hidden rounded-lg border-2 border-ink bg-paper">
-      {facts.map((f, i) => (
-        <div
-          key={f.label}
-          className={`grid grid-cols-[110px_1fr] gap-3 px-3 py-2.5 text-[15px] sm:grid-cols-[130px_1fr] ${
-            i > 0 ? "border-t-2 border-ink/15" : ""
-          }`}
-        >
-          <dt className="font-mono text-[13px] text-ink-muted">{f.label}</dt>
-          <dd className="text-ink-soft">
-            <Rich text={f.value} />
-          </dd>
-        </div>
-      ))}
+      {facts
+        .filter((f) => isShown(f.value))
+        .map((f, i) => (
+          <div
+            key={f.label}
+            className={`grid grid-cols-[110px_1fr] gap-3 px-3 py-2.5 text-[15px] sm:grid-cols-[130px_1fr] ${
+              i > 0 ? "border-t-2 border-ink/15" : ""
+            }`}
+          >
+            <dt className="font-mono text-[13px] text-ink-muted">{f.label}</dt>
+            <dd className="text-ink-soft">
+              <Rich text={f.value} />
+            </dd>
+          </div>
+        ))}
     </dl>
   );
 }
