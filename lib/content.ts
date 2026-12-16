@@ -140,7 +140,7 @@ export const projects: Project[] = [
           value: "AI/ML engineer: model training, LayerCAM explainability, severity estimation",
         },
         { label: "team", value: "Team of 3" },
-        { label: "timeline", value: "[timeline]" },
+        { label: "timeline", value: "Jul – Dec 2026" },
         {
           label: "stack",
           value:
@@ -148,7 +148,7 @@ export const projects: Project[] = [
         },
       ],
       problem: [
-        "A leaf-disease classifier can look excellent in the lab and still fail in a farmer's field. Trained on PlantVillage, the model scored **98.5%** on its test set, but only **37.9%** on real field photos (PlantDoc).",
+        "A leaf-disease classifier can look excellent in the lab and still fail in a farmer's field. Trained only on PlantVillage lab photos, our model scored **99.6%** on its test set, but only **37.9%** on real field photos (PlantDoc).",
         "A label alone also isn't advice. Ugao shows **where on the leaf** the disease is, estimates **how much of the leaf is affected**, scores the **risk given today's weather**, and answers follow-up questions in English, Hindi and Marathi.",
       ],
       approach: {
@@ -204,6 +204,7 @@ export const projects: Project[] = [
         ],
       },
       decisions: [
+        "**EfficientNet-B4 as the backbone.** EfficientNet scales depth, width and image size together, so it gets more accuracy per parameter than ResNet-50, and its ImageNet pretraining helps on real field photos (the base paper's custom CNN had none). B4 (~19M parameters) was the largest that would train on our 4 GB GPU. The trade-offs: we trained at 320 px instead of B4's native 380 px to keep training time workable, the ~70 MB model is too big for a phone without a smaller distilled version, and we didn't benchmark other architectures, because the question was the lab-to-field gap, not which network is best.",
         "**Closing the lab-to-field gap.** Fine-tuning on field photos raised PlantDoc accuracy from 37.9% to 65.2%. Training photos were capped at 300 per class per source so no single dataset dominates.",
         "**Testing on data the model had never seen.** Scored on a separate 918-image PlantSeg holdout. Near-duplicates (perceptual hash, mirrored images included) of any training photo were removed so they couldn't leak in.",
         "**The farmer picks the crop.** Only that crop's classes are compared, so a tomato leaf can never be called corn rust. Each photo is also scored as four copies (as is, mirrored, upside down, centre zoom), which lifts PlantSeg accuracy from 66.9% to 68.6%.",
@@ -212,8 +213,6 @@ export const projects: Project[] = [
         '**Severity from segmentation, not the heatmap.** Lesion area ÷ leaf area, with OpenCV HSV rules: Mild under 10%, Moderate 10–25%, Severe 25%+. On field photos, green grass merged into the "leaf", so MobileSAM (optional) outlines the diagnosed leaf from a point near the heatmap peak. Healthy leaves measure a median of 0.0%.',
         '**Marathi through translation.** Llama 3.1 8B doesn\'t officially support Marathi, so the question is translated to English with NLLB-200, answered, and translated back. A farming glossary fixes terms NLLB got wrong (कांदा came out as "peanut").',
       ],
-      decisionsTodo:
-        "[Faiza: why EfficientNet-B4 over other backbones, and anything you traded away for these choices.]",
       results: [
         {
           value: "98.5%",
@@ -223,15 +222,20 @@ export const projects: Project[] = [
         { value: "66.9%", label: "918-image PlantSeg holdout (68.6% with 4-view averaging)" },
         { value: "1.87×", label: "heat on lesions vs. leaf average (up from 1.52×)" },
         { value: "130+", label: "pytest tests" },
-        { value: "[ms]", label: "inference per image" },
+        {
+          value: "60 ms",
+          label: "median per prediction on a laptop CPU, no GPU (~250 ms with 4-view averaging)",
+        },
       ],
       learnings: [
-        "[Faiza: learnings and next steps, e.g. what it would take to close the remaining field gap.]",
+        "**The gap is bigger than it looks.** A model trained only on lab photos fell from 99.6% to 37.9% on field photos. Fine-tuning on 888 field photos brought back 27 points, and adding four more field datasets helped on unseen PlantSeg photos (68.6%) but not on PlantDoc.",
+        "**More field photos where they're thinnest.** The weakest classes (tomato bacterial spot, tomato mosaic virus, tomato and potato early blight) have only 70–123 field training photos each, against 300–445 for the rest. More real farmer photos of those diseases is the single biggest fix.",
+        "**Next steps:** a stronger pretrained backbone (ConvNeXt, EfficientNetV2 or DINOv2), longer training with MixUp/CutMix, and a lesion segmentation model trained on PlantSeg.",
+        "**What I'd do differently:** collect our own farm photos from the start instead of relying on web images, and go straight to Streamlit. We built a React + FastAPI version first and then dropped it.",
       ],
-      links: [
-        { label: "GitHub repo", href: "https://github.com/faizaafif/Ugao" },
-        { label: "Live demo", href: "[live demo URL]" },
-      ],
+      links: [{ label: "GitHub repo", href: "https://github.com/faizaafif/Ugao" }],
+      linksNote:
+        "Ugao runs locally: PyTorch needs more memory than free hosting plans give, so there's no hosted demo. The demo video in ugao/README.md shows it running.",
     },
   },
   {
