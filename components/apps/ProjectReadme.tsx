@@ -6,7 +6,8 @@ import { ChipList, FactsTable, Kicker } from "@/components/ui/Bits";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { ExternalIcon } from "@/components/icons/UiIcons";
 import { Placeholder } from "@/components/ui/Rich";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 
 function Readme({ project }: { project: Project }) {
   const open = useDesktop((s) => s.open);
@@ -19,9 +20,7 @@ function Readme({ project }: { project: Project }) {
       </h2>
       <p className="text-base leading-relaxed text-ink-soft">{project.pitch}</p>
 
-      {project.demo && (
-        <Demo src={project.demo.src} alt={project.demo.alt} ready={project.demo.ready} />
-      )}
+      {project.demo && <Demo demo={project.demo} />}
 
       <FactsTable facts={project.facts} />
       <ChipList items={project.tags} label="Tech stack" />
@@ -36,27 +35,64 @@ function Readme({ project }: { project: Project }) {
   );
 }
 
-/** Demo GIF slot: left out until the GIF is added (demo.ready in lib/content.ts), or shown as a placeholder. */
-function Demo({ src, alt, ready }: { src: string; alt: string; ready: boolean }) {
-  const [failed, setFailed] = useState(!ready);
+/**
+ * Demo video: a short, silent screen recording that plays on a loop, with a pause button.
+ * With reduced motion it waits on its first frame until played. Left out until the files are
+ * in /public (demo.ready in lib/content.ts), or shown as a placeholder while SHOW_PLACEHOLDERS is on.
+ */
+function Demo({ demo }: { demo: NonNullable<Project["demo"]> }) {
+  const [failed, setFailed] = useState(!demo.ready);
+  const reducedMotion = usePrefersReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (reducedMotion) v.pause();
+    else void v.play().catch(() => {});
+  }, [reducedMotion]);
+
   if (failed && !SHOW_PLACEHOLDERS) return null;
-  return (
-    <div className="grid min-h-[160px] place-items-center overflow-hidden rounded-lg border-2 border-dashed border-ink/40 bg-paper">
-      {failed ? (
+  if (failed)
+    return (
+      <div className="grid min-h-[160px] place-items-center rounded-lg border-2 border-dashed border-ink/40 bg-paper">
         <p className="p-4 text-center text-sm text-ink-muted">
-          <Placeholder text="[demo GIF: leaf → heatmap]" />
+          <Placeholder text="[demo video: leaf → heatmap]" />
         </p>
-      ) : (
-        // eslint-disable-next-line @next/next/no-img-element -- animated GIF, served as-is
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className="w-full"
-          onError={() => setFailed(true)}
-        />
-      )}
-    </div>
+      </div>
+    );
+
+  return (
+    <figure className="relative overflow-hidden rounded-lg border-2 border-ink bg-paper shadow-hard">
+      <video
+        ref={videoRef}
+        src={demo.src}
+        poster={demo.poster}
+        aria-label={demo.alt}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setFailed(true)}
+        className="block aspect-[1200/592] w-full"
+      />
+      <button
+        type="button"
+        onClick={() => {
+          const v = videoRef.current;
+          if (!v) return;
+          if (v.paused) void v.play().catch(() => {});
+          else v.pause();
+        }}
+        aria-label={playing ? "Pause demo video" : "Play demo video"}
+        className="absolute bottom-2 right-2 grid h-9 min-w-9 place-items-center rounded-md border-2 border-ink bg-paper px-2 font-mono text-xs font-bold text-ink shadow-hard hover:bg-purple-soft"
+      >
+        {playing ? "❚❚ pause" : "▶ play"}
+      </button>
+    </figure>
   );
 }
 

@@ -9,7 +9,7 @@
  */
 
 /**
- * Placeholders ([timeline], [ms], [live demo URL], the "[Faiza: …]" notes, the demo GIF slot)
+ * Placeholders ([timeline], [ms], [live demo URL], the "[Faiza: …]" notes)
  * are hidden on the live site: a fact, line, card or whole case-study section that is only a
  * placeholder isn't shown. Set this to true to see them all again while filling them in.
  */
@@ -89,8 +89,11 @@ export type Project = {
   facts: Fact[];
   tags: string[];
   github: string;
-  /** Set `ready: true` once the file is in /public, so the site never requests a missing file. */
-  demo?: { src: string; alt: string; ready: boolean };
+  /**
+   * Short silent screen recording (MP4) plus a still of its first frame. Set `ready: true` once
+   * both files are in /public, so the site never requests a missing file.
+   */
+  demo?: { src: string; poster: string; alt: string; ready: boolean };
   caseStudy: CaseStudy;
 };
 
@@ -125,9 +128,10 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/faizaafif/Ugao",
     demo: {
-      src: "/ugao-demo.gif",
-      alt: "Ugao demo: a leaf photo turning into a disease heatmap",
-      ready: false,
+      src: "/ugao-demo.mp4",
+      poster: "/ugao-demo-poster.jpg",
+      alt: "Ugao demo: the result for an apple leaf. Cedar Apple Rust at 66.1% confidence, the photo beside its heatmap, 7.9% of the leaf affected (mild), treatment steps, and a weather-based disease risk of 60.2 out of 100 for Pune.",
+      ready: true,
     },
     caseStudy: {
       meta: [
