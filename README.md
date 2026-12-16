@@ -1,5 +1,7 @@
 # faiza: portfolio
 
+**Live:** [faiza-portfolio-orpin.vercel.app](https://faiza-portfolio-orpin.vercel.app/) · [Recruiter mode](https://faiza-portfolio-orpin.vercel.app/?mode=recruiter)
+
 A portfolio built as a small desktop OS. The page has a wallpaper, desktop icons, draggable windows, a taskbar and a start menu. **Recruiter mode** gives the short version in one window.
 
 Built with Next.js 15 (App Router, static export), React 19, TypeScript, Tailwind CSS 3, Zustand and Framer Motion.
@@ -26,6 +28,8 @@ Deep links:
 - `/?app=<name>` opens one app, for example `?app=ugao`, `?app=skills` or `?app=resume`. The full list is `DEEP_LINKS` in `lib/apps.ts`.
 
 ## Deploy (Vercel)
+
+Live at https://faiza-portfolio-orpin.vercel.app/. Every push to `main` redeploys it.
 
 1. Import the repo on vercel.com. The Next.js preset works as is, and the build writes to `out/`.
 2. Optionally set `NEXT_PUBLIC_SITE_URL` (for example `https://your-domain.com`) so the Open Graph URLs use your custom domain. Without it, the build uses Vercel's production URL.
